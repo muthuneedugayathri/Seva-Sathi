@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seva Sathi - Government Scheme Finder</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+    <script>
+        // Protect this route
+        Auth.checkSession();
+    </script>
+</head>
+
+<body>
+    <!-- Sendle Style Navbar (Authenticated) -->
+    <nav class="sendle-nav">
+        <div style="display: flex; align-items: center;">
+            <a href="index.html"
+                style="font-size: 24px; font-weight: 800; color: #5f6368; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <span class="material-icons" style="color: #4285F4;">handshake</span>
+                <span style="color: #4285F4;">Seva</span><span style="color: #34A853;">Sathi</span>
+            </a>
+        </div>
+        <div class="sendle-nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" style="color: var(--md-sys-color-primary); font-weight: 700;">Find Ur Scheme</a>
+            <a href="#chatbot">Talk with Us</a>
+            <a href="profile.html">My Profile</a>
+            <a href="#" onclick="Auth.logout()" class="btn-text" style="color: #666; margin-left: 20px;">
+                Logout <span class="material-icons" style="font-size:16px; vertical-align:middle;">logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Find schemes made for you</h2>
+                <p>Seva Sathi uses AI to match you with the perfect government schemes across India based on your
+                    profile.</p>
+
+                <form id="scheme-form" class="scheme-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="e.g. 25" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Transgender">Transgender</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State / UT</label>
+                        <select id="state" name="state" required>
+                            <option value="">Select State</option>
+                            <option value="All India">All India (Central)</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <!-- Add UTs as needed -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="General">General</option>
+                            <option value="OBC">OBC</option>
+                            <option value="SC">SC</option>
+                            <option value="ST">ST</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="income">Annual Family Income (₹)</label>
+                        <input type="number" id="income" name="income" placeholder="e.g. 150000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education</label>
+                        <select id="education" name="education">
+                            <option value="Below 10th">Below 10th</option>
+                            <option value="10th Pass">10th Pass</option>
+                            <option value="12th Pass">12th Pass</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Post Graduate">Post Graduate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="occupation">Occupation</label>
+                        <select id="occupation" name="occupation">
+                            <option value="Student">Student</option>
+                            <option value="Unemployed">Unemployed</option>
+                            <option value="Farmer">Farmer</option>
+                            <option value="Self Employed">Self Employed</option>
+                            <option value="Salaried">Salaried</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn-primary">
+                            <span class="material-icons">search</span>
+                            Find Schemes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="results-section" class="container">
+            <div id="results-container" class="results-grid">
+                <!-- Results will be injected here via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- App Logic -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

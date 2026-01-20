@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-body-bg">
+
+    <!-- Floating Login Card -->
+    <div class="login-card">
+        <!-- Header Icon -->
+        <div class="login-header-icon" style="background: white; width: auto; height: auto;">
+            <span class="material-icons" style="font-size: 48px; color: #4285F4;">handshake</span>
+        </div>
+
+        <h2
+            style="color: #42bfdd; /* Cyan from screenshot or Google Blue? usage of #1A73E8 for consistency */ color: #1A73E8; margin-bottom: 0.5rem;">
+            Welcome Back</h2>
+        <p class="subtext">Login to Seva Sathi</p>
+
+        <!-- DigiLocker Button (Primary) -->
+        <button id="btn-digilocker" class="btn-primary"
+            style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.5rem; background-color: #1A73E8;">
+            <span class="material-icons">cloud_done</span>
+            Sign In with DigiLocker
+        </button>
+
+        <!-- Divider -->
+        <div class="divider-text" style="font-size: 0.8rem; margin-bottom: 1.5rem;">OR</div>
+
+        <!-- Form -->
+        <form class="login-form" style="text-align: left;">
+            <div style="margin-bottom: 1rem;">
+                <label
+                    style="font-size: 0.75rem; font-weight: 700; color: #9aa0a6; letter-spacing: 0.5px; text-transform: uppercase;">Phone
+                    Number / Email</label>
+                <input type="text" id="email" placeholder="Enter your email or phone" required
+                    style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #dadce0; border-radius: 4px; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label
+                    style="font-size: 0.75rem; font-weight: 700; color: #9aa0a6; letter-spacing: 0.5px; text-transform: uppercase;">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required
+                    style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #dadce0; border-radius: 4px; font-size: 1rem;">
+            </div>
+
+            <button type="submit" class="btn-primary"
+                style="width: 100%; border-radius: 50px; background-color: #42bfdd; /* Using the Cyan from screenshot per request 'make it same' or stick to blue? Let's use Gradient or Blue to be safe with Google theme */ background: #2bd6e1; color: #000; font-weight: 700;">
+                Login <span class="material-icons" style="vertical-align: middle; font-size: 18px;">arrow_forward</span>
+            </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #5f6368;">
+            Don't have an account? <a href="#"
+                style="color: #2bd6e1; text-decoration: none; font-weight: 600;">Register</a>
+        </div>
+
+        <div style="margin-top: 1rem;">
+            <a href="index.html" style="font-size: 0.85rem; color: #9aa0a6; text-decoration: none;">&larr; Back to
+                Home</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script>
+        // Wire up DigiLocker Button
+        document.getElementById('btn-digilocker').addEventListener('click', () => {
+            if (Auth.loginWithDigiLocker()) {
+                window.location.href = 'index.html'; // Redirect to Home/Dashboard
+            }
+        });
+
+        // Wire up Standard Login
+        document.querySelector('.login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (Auth.login(email, password)) {
+                window.location.href = 'index.html'; // Redirect to Home/Dashboard
+            } else {
+                alert('Invalid credentials');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seva Sathi - Government Scheme Finder</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Landing Page Specific Styles */
+        .landing-hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, var(--color-pale-cyan) 100%);
+            padding: 2rem;
+        }
+
+        .landing-content h1 {
+            font-size: 3.5rem;
+            color: #00838F;
+            /* Dark Cyan */
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .landing-content p {
+            font-size: 1.25rem;
+            color: #546E7A;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--md-sys-color-primary);
+            border: 2px solid var(--md-sys-color-primary);
+            border-radius: 100px;
+            padding: 0 32px;
+            height: 48px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: var(--color-pale-cyan);
+        }
+
+        .features {
+            padding: 5rem 1rem;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 16px;
+            background: #FAFAFA;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: var(--elevation-1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            color: var(--color-pink);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sendle Style Navbar -->
+    <nav class="sendle-nav">
+        <!-- Logo -->
+        <div style="display: flex; align-items: center;">
+            <a href="index.html"
+                style="font-size: 24px; font-weight: 800; color: #5f6368; text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                <span class="material-icons" style="color: #4285F4;">handshake</span>
+                <span style="color: #4285F4;">Seva</span><span style="color: #34A853;">Sathi</span>
+            </a>
+        </div>
+
+        <!-- Main Nav Links (Centered/Left) -->
+        <div class="sendle-nav-links"
+            style="display: flex; align-items: center; margin-left: 40px; margin-right: auto;">
+            <a href="index.html" style="margin-left: 0; margin-right: 20px;">Home</a>
+            <a href="dashboard.html" style="margin-left: 0; margin-right: 20px;">Find Ur Scheme</a>
+            <a href="#chatbot" style="margin-left: 0; margin-right: 20px;">Talk with Us</a>
+        </div>
+
+        <!-- Right Side: Language, Help, Auth -->
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <button class="lang-btn"
+                    style="border: 1px solid #dadce0; padding: 6px 12px; border-radius: 4px; background: white; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                    <span class="current-flag">🇬🇧</span>
+                    <span class="current-lang"
+                        style="font-family: 'Google Sans', sans-serif; font-weight: 500; color: #3c4043;">English</span>
+                    <span class="material-icons" style="font-size: 18px; color: #5f6368;">expand_more</span>
+                </button>
+                <div class="lang-dropdown"
+                    style="top: 100%; right: 0; min-width: 250px; max-height: 400px; overflow-y: auto;">
+                    <div class="lang-option selected" data-lang="English" data-code="en"><span
+                            class="lang-flag">🇬🇧</span> <span>English</span></div>
+                    <div class="lang-option" data-lang="Hindi" data-code="hi"><span class="lang-flag">🇮🇳</span>
+                        <span>हिंदी (Hindi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Bengali" data-code="bn"><span class="lang-flag">🇮🇳</span>
+                        <span>বাংলা (Bengali)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Telugu" data-code="te"><span class="lang-flag">🇮🇳</span>
+                        <span>తెలుగు (Telugu)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Marathi" data-code="mr"><span class="lang-flag">🇮🇳</span>
+                        <span>मराठी (Marathi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Tamil" data-code="ta"><span class="lang-flag">🇮🇳</span>
+                        <span>தமிழ் (Tamil)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Gujarati" data-code="gu"><span class="lang-flag">🇮🇳</span>
+                        <span>ગુજરાતી (Gujarati)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Kannada" data-code="kn"><span class="lang-flag">🇮🇳</span>
+                        <span>ಕನ್ನಡ (Kannada)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Malayalam" data-code="ml"><span class="lang-flag">🇮🇳</span>
+                        <span>മലയാളം (Malayalam)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Punjabi" data-code="pa"><span class="lang-flag">🇮🇳</span>
+                        <span>ਪੰਜਾਬੀ (Punjabi)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Odia" data-code="or"><span class="lang-flag">🇮🇳</span>
+                        <span>ଓଡ଼ିଆ (Odia)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Assamese" data-code="as"><span class="lang-flag">🇮🇳</span>
+                        <span>অসমীয়া (Assamese)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Urdu" data-code="ur"><span class="lang-flag">🇮🇳</span>
+                        <span>اردু (Urdu)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Konkani" data-code="kok"><span class="lang-flag">🇮🇳</span>
+                        <span>कोंकणी (Konkani)</span>
+                    </div>
+                    <div class="lang-option" data-lang="Manipuri" data-code="mni"><span class="lang-flag">🇮🇳</span>
+                        <span>মৈতৈলোন্ (Manipuri)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Auth -->
+            <a href="#" class="btn-text" style="color: #5f6368; font-weight: 500; text-decoration: none;">Help
+                Centre</a>
+            <a href="login.html" class="btn-text" style="color: #5f6368; font-weight: 500; text-decoration: none;">Log
+                in</a>
+            <a href="login.html" class="btn-primary" style="color: white; text-decoration: none;">Get my free
+                account</a>
+        </div>
+    </nav>
+    <script src="js/language-selector.js"></script>
+
+    <main>
+        <section class="landing-hero">
+            <div class="landing-content">
+                <h1>Discover Your Ideal Government Schemes with AI</h1>
+                <p>Get <span class="text-success">personalized benefits</span> based on your profile.</p>
+                <div class="cta-group" style="justify-content: center; display: flex; gap: 16px;">
+                    <a href="login.html" class="btn-primary">Check Your Eligibility</a>
+                    <a href="#features" class="btn-primary"
+                        style="background: white; color: var(--md-sys-color-primary); border: 1px solid var(--md-sys-color-outline);">Explore
+                        Schemes</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/landing_hero_vector.png" alt="Student finding government schemes with AI"
+                    style="max-width: 90%; mask-image: linear-gradient(to bottom, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);">
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <span class="material-icons feature-icon">psychology</span>
+                    <h3>Smart AI Matching</h3>
+                    <p>Our intelligent system filters thousands of schemes to find the ones you are eligible for based
+                        on your profile.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <span class="material-icons feature-icon">map</span>
+                    <h3>Pan-India Coverage</h3>
+                    <p>Whether you are in Tamil Nadu, Maharashtra, or Assam, we cover schemes from every state and UT.
+                    </p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <span class="material-icons feature-icon">translate</span>
+                    <h3>Multilingual Support</h3>
+                    <p>Access information in English, Hindi, Tamil, and other regional languages for better
+                        understanding.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Talk with Us (Chatbot) Section -->
+    <section id="chatbot" class="chat-section" style="padding: 4rem 2rem; background: #eef5fe; text-align: center;">
+        <div class="chat-container"
+            style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden;">
+            <div class="chat-header"
+                style="background: var(--md-sys-color-primary); color: white; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <span class="material-icons">smart_toy</span>
+                <h3 style="margin: 0; font-size: 1.25rem;">Talk with Us</h3>
+            </div>
+
+            <div class="chat-history"
+                style="height: 300px; padding: 1rem; overflow-y: auto; text-align: left; background: #f8f9fa;">
+                <div class="chat-msg bot"
+                    style="background: white; padding: 10px 15px; border-radius: 12px 12px 12px 0; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem;">
+                    Hello! I'm Seva Sathi AI. Ask me about any government scheme.
+                </div>
+            </div>
+
+            <div class="chat-input-area" style="padding: 1rem; display: flex; gap: 10px; border-top: 1px solid #eee;">
+                <button class="btn-icon"
+                    style="background: #f1f3f4; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: #5f6368; display: flex; align-items: center; justify-content: center;"
+                    title="Use Microphone">
+                    <span class="material-icons">mic</span>
+                </button>
+                <input type="text" placeholder="Type your query here..."
+                    style="flex: 1; padding: 10px 15px; border: 1px solid #dadce0; border-radius: 20px; outline: none;">
+                <button class="btn-icon"
+                    style="background: var(--md-sys-color-primary); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center;">
+                    <span class="material-icons">send</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Logic -->
+    <script>
+        const chatInput = document.querySelector('.chat-input-area input');
+        const sendBtn = document.querySelector('.chat-input-area .btn-icon:last-child');
+        const micBtn = document.querySelector('.chat-input-area .btn-icon:first-child');
+        const chatHistory = document.querySelector('.chat-history');
+
+        // Mock Mic Interaction
+        micBtn.addEventListener('click', () => {
+            micBtn.style.color = '#EA4335'; // Turn red
+            chatInput.placeholder = "Listening...";
+            setTimeout(() => {
+                micBtn.style.color = '#5f6368'; // Reset
+                chatInput.placeholder = "Type your query here...";
+                alert("Microphone access simulation: Voice command received!");
+            }, 2000);
+        });
+
+        // Send Message Logic
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (text) {
+                // User Msg
+                const userDiv = document.createElement('div');
+                userDiv.style.cssText = "background: #ebedff; padding: 10px 15px; border-radius: 12px 12px 0 12px; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem; float: right; clear: both; color: #1f1f1f;";
+                userDiv.textContent = text;
+                chatHistory.appendChild(userDiv);
+
+                chatInput.value = '';
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+
+                // Fake Bot Response
+                setTimeout(() => {
+                    const botDiv = document.createElement('div');
+                    botDiv.className = 'chat-msg bot';
+                    botDiv.style.cssText = "background: white; padding: 10px 15px; border-radius: 12px 12px 12px 0; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem; clear: both; float: left;";
+                    botDiv.innerHTML = "I am a prototype AI. detailed scheme matching is available on the <b>Find Ur Scheme</b> page!";
+                    chatHistory.appendChild(botDiv);
+                    chatHistory.scrollTop = chatHistory.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+
+</html>
