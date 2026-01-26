@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Profile - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E8F0FE 0%, #F8FAFC 50%, #FFFFFF 100%);
+            padding: 2rem;
+        }
+
+        .onboarding-card {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 60px rgba(26, 115, 232, 0.08);
+            padding: 3rem;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #1A73E8 0%, #1557B0 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-icon .material-icons {
+            font-size: 36px;
+            color: white;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1A1C20;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #64748B;
+            line-height: 1.6;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #E3E8EE;
+            border-radius: 10px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1A73E8 0%, #34A853 100%);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #1A1C20;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E3E8EE;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #F8FAFC;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #1A73E8;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            pointer-events: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1A73E8 0%, #1557B0 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.4);
+        }
+
+        .btn-secondary {
+            background: #F1F5F9;
+            color: #1A1C20;
+        }
+
+        .btn-secondary:hover {
+            background: #E2E8F0;
+        }
+
+        .skip-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .skip-link a {
+            color: #64748B;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .skip-link a:hover {
+            color: #1A73E8;
+        }
+
+        @media (max-width: 640px) {
+            .onboarding-card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="onboarding-card">
+        <div class="logo-section">
+            <div class="logo-icon">
+                <span class="material-icons">handshake</span>
+            </div>
+            <h1>Complete Your Profile</h1>
+            <p class="subtitle">Help us personalize your scheme recommendations</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <form id="onboardingForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <div class="input-wrapper">
+                    <input type="text" id="name" placeholder="Enter your full name" required>
+                    <span class="material-icons input-icon">person</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <div class="input-wrapper">
+                    <input type="number" id="age" placeholder="Enter your age" min="1" max="120" required>
+                    <span class="material-icons input-icon">cake</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" required>
+                    <option value="">Select your gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="occupation">Occupation *</label>
+                <select id="occupation" required>
+                    <option value="">Select your occupation</option>
+                    <option value="Student">Student</option>
+                    <option value="Farmer">Farmer</option>
+                    <option value="Self-Employed">Self-Employed</option>
+                    <option value="Salaried">Salaried Employee</option>
+                    <option value="Unemployed">Unemployed</option>
+                    <option value="Retired">Retired</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="state">State *</label>
+                <select id="state" required>
+                    <option value="">Select your state</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category">
+                    <option value="">Select category (optional)</option>
+                    <option value="General">General</option>
+                    <option value="SC">SC</option>
+                    <option value="ST">ST</option>
+                    <option value="OBC">OBC</option>
+                    <option value="EWS">EWS</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='home.html'">
+                    <span class="material-icons">arrow_back</span>
+                    Back
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Continue
+                    <span class="material-icons">arrow_forward</span>
+                </button>
+            </div>
+        </form>
+
+        <div class="skip-link">
+            <a href="home.html">Skip for now →</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('onboardingForm');
+        const inputs = form.querySelectorAll('input[required], select[required]');
+        const progressBar = document.getElementById('progressBar');
+
+        // Update progress bar
+        function updateProgress() {
+            let filled = 0;
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') filled++;
+            });
+            const percentage = (filled / inputs.length) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const profile = {
+                name: document.getElementById('name').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                occupation: document.getElementById('occupation').value,
+                state: document.getElementById('state').value,
+                category: document.getElementById('category').value
+            };
+
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+            localStorage.setItem('seva_sathi_user', JSON.stringify({ name: profile.name }));
+
+            // Redirect to home
+            window.location.href = 'home.html';
+        });
+
+        // Initial progress update
+        updateProgress();
+    </script>
+</body>
+
+</html>

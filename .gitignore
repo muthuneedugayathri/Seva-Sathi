@@ -68,4 +68,10 @@ node_modules/
 # dataconnect generated files
 .dataconnect
 
-service-account-key.json.json
+# Sensitive Keys
+serviceAccountKey.json
+public/api/serviceAccountKey.json
+*.json.json
+
+.vercel
+.env*.local

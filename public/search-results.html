@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        body {
+            background: #F8F9FA;
+            font-family: 'Outfit', sans-serif;
+            padding-top: 80px;
+            /* Account for fixed navbar */
+        }
+
+        .search-hero {
+            background: linear-gradient(135deg, #E8F0FE 0%, #F8FAFC 100%);
+            padding: 2rem 5%;
+            border-bottom: 1px solid #E3E8EE;
+        }
+
+        .search-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .search-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            background: white;
+            border: 1px solid #E3E8EE;
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #F8F9FA;
+            border-color: #1A73E8;
+        }
+
+        .search-box-wrapper {
+            flex: 1;
+            max-width: 800px;
+        }
+
+        .search-box {
+            background: white;
+            border: 2px solid #E3E8EE;
+            border-radius: 50px;
+            padding: 8px 12px 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+        }
+
+        .search-box:focus-within {
+            border-color: #1A73E8;
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.15);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #1A1C20;
+        }
+
+        .search-box input::placeholder {
+            color: #94A3B8;
+        }
+
+        .search-btn {
+            background: #1A73E8;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #1557B0;
+            transform: scale(1.05);
+        }
+
+        .search-btn .material-icons {
+            font-size: 20px;
+        }
+
+        .results-info {
+            color: #5F6368;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+        }
+
+        .results-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1A1C20;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #64748B;
+        }
+
+        .empty-state .material-icons {
+            font-size: 64px;
+            color: #94A3B8;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mesh Background -->
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="bg-accent"></div>
+
+    <!-- Navbar -->
+    <nav class="main-nav glass-nav"
+        style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <a href="index.html" class="nav-logo">
+            <span class="material-icons" style="font-size: 32px;">handshake</span>
+            <span style="font-weight: 900; font-size: 1.5rem;">Seva Sathi</span>
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">Explore Schemes</a>
+            <a href="dashboard.html" class="nav-link">Find Ur Scheme</a>
+            <div class="nav-auth-wrapper" style="position: relative;">
+                <a href="login.html" class="login-btn" id="loginBtn"
+                    style="text-decoration: none; padding: 10px 24px; border-radius: 100px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                    Login
+                </a>
+                <div id="profileDropdownHome"
+                    style="position: absolute; top: 50px; right: 0; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); min-width: 200px; display: none; overflow: hidden; border: 1px solid #E3E8EE; z-index: 1001;">
+                    <a href="profile.html"
+                        style="padding: 12px 20px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1A1C20; font-weight: 500;">
+                        <span class="material-icons">account_circle</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="onboarding.html"
+                        style="padding: 12px 20px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1A1C20; font-weight: 500;">
+                        <span class="material-icons">settings</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" onclick="Auth.logout(); return false;"
+                        style="padding: 12px 20px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: #EA4335; font-weight: 600;">
+                        <span class="material-icons">logout</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Hero -->
+    <section class="search-hero">
+        <div class="search-container">
+            <div class="search-header">
+                <button class="back-btn" onclick="window.location.href='home.html'">
+                    <span class="material-icons">arrow_back</span>
+                </button>
+                <div class="search-box-wrapper">
+                    <div class="search-box">
+                        <span class="material-icons" style="color: #1A73E8;">search</span>
+                        <input type="text" id="searchInput" placeholder="Search schemes by name, category, or state...">
+                        <button class="search-btn" onclick="performSearch()">
+                            <span class="material-icons">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="results-info">
+                <span id="resultsCount">Loading results...</span>
+            </div>
+
+            <!-- AI Insight Banner -->
+            <div id="aiInsightBanner"
+                style="background: white; border: 1px solid #1A73E833; border-radius: 20px; padding: 1.25rem; margin-top: 1.5rem; display: none; align-items: center; gap: 1rem; box-shadow: 0 4px 15px rgba(26,115,232,0.08); border-left: 5px solid #1A73E8; animation: fadeIn 0.5s ease-out;">
+                <div
+                    style="width: 40px; height: 40px; background: #E8F0FE; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <span class="material-icons" style="color: #1A73E8; font-size: 20px;">auto_awesome</span>
+                </div>
+                <div style="flex: 1;">
+                    <p id="aiInsightText"
+                        style="margin: 0; color: #1E293B; font-size: 0.95rem; line-height: 1.5; font-weight: 500;"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Container -->
+    <div class="results-container">
+        <!-- Regional Schemes Section -->
+        <div id="regionalSection" style="display: none;">
+            <h2 class="section-title">
+                <span class="material-icons" style="color: #34A853;">location_on</span>
+                <span id="regionalTitle">Regional Schemes</span>
+            </h2>
+            <div class="schemes-grid" id="regionalGrid"></div>
+        </div>
+
+        <!-- Central Schemes Section -->
+        <div id="centralSection" style="display: none;">
+            <h2 class="section-title">
+                <span class="material-icons" style="color: #1A73E8;">public</span>
+                Central (All-India) Schemes
+            </h2>
+            <div class="schemes-grid" id="centralGrid"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <span class="material-icons">search_off</span>
+            <h3>No schemes found</h3>
+            <p>Try searching with different keywords or browse all schemes</p>
+            <button onclick="window.location.href='home.html'"
+                style="margin-top: 1rem; background: #1A73E8; color: white; border: none; padding: 12px 24px; border-radius: 50px; font-weight: 700; cursor: pointer;">
+                Browse All Schemes
+            </button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js?v=2"></script>
+    <script src="js/firestore-utils.js?v=2"></script>
+    <script src="js/auth.js?v=2"></script>
+    <script src="js/script.js?v=2"></script>
+    <script>
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function (e) {
+            if (!e.target.closest('#loginBtn')) {
+                const dropdown = document.getElementById('profileDropdownHome');
+                if (dropdown && dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        });
+
+        // Access Control Guard
+        document.addEventListener('click', function (e) {
+            // Check if user is trying to click on a scheme card or any interactive element
+            const interactiveElement = e.target.closest('.info-card, .scheme-card, .btn-primary, .tab-btn, #bookmarksBtn');
+            if (interactiveElement) {
+                const isAuth = Auth.isAuthenticated();
+                const hasProfile = localStorage.getItem('userProfile') !== null;
+
+                if (!isAuth) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (confirm("Please login to access personalized schemes and details.")) {
+                        window.location.href = 'login.html?redirect=search-results.html' + window.location.search;
+                    }
+                } else if (!hasProfile && !interactiveElement.id === 'bookmarksBtn') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (confirm("Please complete your profile details first to see matching schemes.")) {
+                        window.location.href = 'dashboard.html';
+                    }
+                }
+            }
+        }, true); // Use capture phase to intercept clicks
+
+        let allSchemesData = [];
+        let searchQuery = '';
+        let userState = '';
+
+        // Get search query from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        searchQuery = urlParams.get('q') || '';
+
+        // Set search input value
+        document.getElementById('searchInput').value = searchQuery;
+
+        // Load user profile to get state
+        const profile = JSON.parse(localStorage.getItem('userProfile')) || {};
+        userState = profile.state || '';
+
+        // Perform search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                window.location.href = `search-results.html?q=${encodeURIComponent(query)}`;
+            }
+        }
+
+        // Load and filter schemes
+        async function loadSearchResults() {
+            try {
+                const response = await fetch('/api/get-schemes', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profile)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API returned ${response.status}`);
+                }
+
+                const result = await response.json();
+                allSchemesData = result.schemes || [];
+
+                // Display AI Insight
+                const aiBanner = document.getElementById('aiInsightBanner');
+                const aiText = document.getElementById('aiInsightText');
+                if (aiBanner && aiText && result.aiInsight) {
+                    aiText.innerText = result.aiInsight;
+                    aiBanner.style.display = 'flex';
+                }
+
+                // Filter schemes based on search query
+                const filtered = allSchemesData.filter(scheme => {
+                    const query = searchQuery.toLowerCase();
+                    return scheme.name.toLowerCase().includes(query) ||
+                        scheme.category.toLowerCase().includes(query) ||
+                        (scheme.state && scheme.state.toLowerCase().includes(query)) ||
+                        (scheme.benefit && scheme.benefit.toLowerCase().includes(query)) ||
+                        (scheme.tags && scheme.tags.some(t => t.toLowerCase().includes(query))) ||
+                        (scheme.keywords && scheme.keywords.some(k => k.toLowerCase().includes(query)));
+                });
+
+                displayResults(filtered);
+            } catch (error) {
+                console.error('Error loading schemes:', error);
+                document.getElementById('resultsCount').textContent = 'Error loading results. Please try again later.';
+            }
+        }
+
+        function displayResults(schemes) {
+            const regionalSection = document.getElementById('regionalSection');
+            const centralSection = document.getElementById('centralSection');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+
+            if (schemes.length === 0) {
+                regionalSection.style.display = 'none';
+                centralSection.style.display = 'none';
+                emptyState.style.display = 'block';
+                resultsCount.textContent = `No results found for "${searchQuery}"`;
+                return;
+            }
+
+            // Split into regional and central
+            const regional = schemes.filter(s => s.state !== "Central");
+            const central = schemes.filter(s => s.state === "Central");
+
+            resultsCount.textContent = `Found ${schemes.length} scheme${schemes.length !== 1 ? 's' : ''} for "${searchQuery}"`;
+
+            // Display regional schemes
+            if (regional.length > 0) {
+                regionalSection.style.display = 'block';
+                document.getElementById('regionalTitle').textContent = `Regional Schemes (${regional.length})`;
+                document.getElementById('regionalGrid').innerHTML = regional.map(createSchemeCard).join('');
+            } else {
+                regionalSection.style.display = 'none';
+            }
+
+            // Display central schemes
+            if (central.length > 0) {
+                centralSection.style.display = 'block';
+                document.getElementById('centralGrid').innerHTML = central.map(createSchemeCard).join('');
+            } else {
+                centralSection.style.display = 'none';
+            }
+
+            emptyState.style.display = 'none';
+        }
+
+        // Card Creation Logic (Injected to fix ReferenceError)
+        function createSchemeCard(scheme) {
+            const bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
+            const isBookmarked = bookmarks.includes(scheme.id);
+            const bookmarkIcon = isBookmarked ? 'bookmark' : 'bookmark_border';
+
+            const isRegional = scheme.state !== "Central";
+            const badgeColor = isRegional ? "#E6F4EA" : "#E8F0FE";
+            const badgeTextColor = isRegional ? "#137333" : "#1A73E8";
+            const badgeLabel = isRegional ? `[${scheme.state}] State` : "Central";
+
+            return `
+            <div class="info-card glass-effect card-glow fade-in" style="padding: 1.5rem; border-radius: 24px; position: relative; overflow: hidden; border: 1px solid ${isRegional ? '#34A85322' : '#1A73E822'}">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <span style="font-size: 0.7rem; font-weight: 700; color: ${badgeTextColor}; background: ${badgeColor}; padding: 4px 10px; border-radius: 50px;">${badgeLabel}</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #5F6368; background: #F1F3F4; padding: 4px 12px; border-radius: 50px;">${scheme.category}</span>
+                    </div>
+                    <button onclick="toggleBookmark(${scheme.id})" style="background:none; border:none; cursor:pointer; color: #1A73E8;">
+                        <span class="material-icons" id="bm-${scheme.id}">${bookmarkIcon}</span>
+                    </button>
+                </div>
+                <h3 style="margin: 0 0 8px 0; font-size: 1.15rem; font-weight: 700;">${scheme.name}</h3>
+                <p style="color: #64748B; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">${scheme.benefit.substring(0, 100)}...</p>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 1.5rem;">
+                    <div style="font-size: 0.75rem; color: #64748B; display: flex; align-items: center; gap: 4px;">
+                        <span class="material-icons" style="font-size: 14px;">person</span> ${scheme.min_age || 0}+
+                    </div>
+                    <div style="font-size: 0.75rem; color: #64748B; display: flex; align-items: center; gap: 4px;">
+                        <span class="material-icons" style="font-size: 14px;">payments</span> ₹${((scheme.income_limit || 0) / 100000).toFixed(0)}L
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <a href="scheme-details.html?id=${scheme.id}" class="btn-text" style="flex: 1; text-align: center; background: #f1f5f9; padding: 10px; border-radius: 12px; font-weight: 600; color: #1e293b; text-decoration: none; font-size: 0.9rem;">Details</a>
+                    <button onclick="applyNow(${scheme.id})" style="flex: 1.5; background: #34A853; color: white; border: none; padding: 10px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 0.9rem;">Apply Now</button>
+                </div>
+            </div>
+            `;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (searchQuery) {
+                loadSearchResults();
+            } else {
+                document.getElementById('resultsCount').textContent = 'Enter a search query to find schemes';
+                document.getElementById('emptyState').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+
+</html>

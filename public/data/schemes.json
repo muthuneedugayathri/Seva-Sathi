@@ -1,0 +1,1595 @@
+[
+    {
+        "id": 101,
+        "name": "PM-Kisan Samman Nidhi",
+        "category": "Agriculture",
+        "benefit": "₹6,000 yearly income support to farmers.",
+        "min_age": 18,
+        "income_limit": 1000000,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Farmer",
+            "Income"
+        ],
+        "keywords": [
+            "money",
+            "crop"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 102,
+        "name": "Pradhan Mantri Awas Yojana",
+        "category": "Housing",
+        "benefit": "Affordable housing for urban and rural poor.",
+        "min_age": 18,
+        "income_limit": 600000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Home",
+            "Urban"
+        ],
+        "keywords": [
+            "house",
+            "flat"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 103,
+        "name": "Ayushman Bharat PM-JAY",
+        "category": "Health",
+        "benefit": "₹5 Lakh health insurance per family.",
+        "min_age": 0,
+        "income_limit": 500000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Insurance"
+        ],
+        "keywords": [
+            "doctor",
+            "hospital"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 104,
+        "name": "National Scholarship Portal",
+        "category": "Education",
+        "benefit": "Scholarships for students from primary to PHD.",
+        "min_age": 6,
+        "income_limit": 250000,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "Education",
+            "Scholarship"
+        ],
+        "keywords": [
+            "school",
+            "college"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 105,
+        "name": "PM-Kisan Maandhan Yojana",
+        "category": "Agriculture",
+        "benefit": "₹3,000 monthly pension for small farmers.",
+        "min_age": 18,
+        "max_age": 40,
+        "income_limit": 1000000,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Pension",
+            "Farmer"
+        ],
+        "keywords": [
+            "retirement",
+            "old age"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 106,
+        "name": "Ujjwala Yojana 2.0",
+        "category": "Welfare",
+        "benefit": "Free LPG connection for BPL families.",
+        "min_age": 18,
+        "income_limit": 300000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Women",
+            "Energy"
+        ],
+        "keywords": [
+            "gas",
+            "cooking"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 107,
+        "name": "Skill India Mission (PMKVY)",
+        "category": "Employment",
+        "benefit": "Skill development training and certification.",
+        "min_age": 15,
+        "max_age": 45,
+        "income_limit": 9999999,
+        "occupation": [
+            "Unemployed",
+            "Student"
+        ],
+        "tags": [
+            "Skill",
+            "Jobs"
+        ],
+        "keywords": [
+            "training",
+            "career"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 108,
+        "name": "Stand Up India",
+        "category": "Employment",
+        "benefit": "Bank loans up to ₹1 Crore for SC/ST and Women.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Self-Employed"
+        ],
+        "tags": [
+            "Business",
+            "Loan"
+        ],
+        "keywords": [
+            "startup",
+            "entrepreneur"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 109,
+        "name": "Sukanya Samriddhi Yojana",
+        "category": "Finance",
+        "benefit": "High-interest savings account for girl children.",
+        "min_age": 0,
+        "max_age": 10,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Finance",
+            "Savings"
+        ],
+        "keywords": [
+            "daughter",
+            "bank"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 110,
+        "name": "Atal Pension Yojana",
+        "category": "Welfare",
+        "benefit": "Fixed monthly pension ranging from ₹1000 to ₹5000.",
+        "min_age": 18,
+        "max_age": 40,
+        "income_limit": 9999999,
+        "occupation": [
+            "Unorganized Sector"
+        ],
+        "tags": [
+            "Pension",
+            "Security"
+        ],
+        "keywords": [
+            "retirement",
+            "savings"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 111,
+        "name": "PM Mudra Yojana",
+        "category": "Finance",
+        "benefit": "Loans up to ₹10 Lakh for non-corporate small businesses.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Self-Employed"
+        ],
+        "tags": [
+            "Business",
+            "Loan"
+        ],
+        "keywords": [
+            "shops",
+            "startup"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 112,
+        "name": "Pradhan Mantri Fasal Bima Yojana",
+        "category": "Agriculture",
+        "benefit": "Crop insurance against natural calamities.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Insurance",
+            "Agriculture"
+        ],
+        "keywords": [
+            "crop",
+            "damage"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 113,
+        "name": "PM Jeevan Jyoti Bima",
+        "category": "Health",
+        "benefit": "₹2 Lakh life insurance at ₹436 annual premium.",
+        "min_age": 18,
+        "max_age": 50,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Insurance",
+            "Life"
+        ],
+        "keywords": [
+            "death",
+            "security"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 114,
+        "name": "PM Suraksha Bima Yojana",
+        "category": "Health",
+        "benefit": "₹2 Lakh accidental insurance at ₹20 annual premium.",
+        "min_age": 18,
+        "max_age": 70,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Insurance",
+            "Accident"
+        ],
+        "keywords": [
+            "emergency",
+            "hospital"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 115,
+        "name": "Deen Dayal Upadhyaya GKY",
+        "category": "Employment",
+        "benefit": "Placement-linked skill training for rural youth.",
+        "min_age": 15,
+        "max_age": 35,
+        "income_limit": 200000,
+        "occupation": [
+            "Student",
+            "Unemployed"
+        ],
+        "tags": [
+            "Rural",
+            "Jobs"
+        ],
+        "keywords": [
+            "village",
+            "career"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 116,
+        "name": "National Social Assistance Program",
+        "category": "Welfare",
+        "benefit": "Financial assistance to elderly, widows and disabled.",
+        "min_age": 60,
+        "income_limit": 100000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Pension",
+            "Welfare"
+        ],
+        "keywords": [
+            "old",
+            "widow"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 117,
+        "name": "Mission Indradhanush",
+        "category": "Health",
+        "benefit": "Full immunization for children and pregnant women.",
+        "min_age": 0,
+        "max_age": 2,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Vaccination"
+        ],
+        "keywords": [
+            "baby",
+            "medicine"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 118,
+        "name": "Janani Suraksha Yojana",
+        "category": "Welfare",
+        "benefit": "Cash assistance for institutional delivery.",
+        "min_age": 19,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Women",
+            "Maternity"
+        ],
+        "keywords": [
+            "pregnancy",
+            "birth"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 119,
+        "name": "Digital India Internship",
+        "category": "Education",
+        "benefit": "Internship opportunities for IT/Electronics students.",
+        "min_age": 18,
+        "max_age": 25,
+        "income_limit": 9999999,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "IT",
+            "Education"
+        ],
+        "keywords": [
+            "computer",
+            "intern"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 120,
+        "name": "Credit Linked Subsidy Scheme",
+        "category": "Housing",
+        "benefit": "Interest subsidy on home loans for middle income groups.",
+        "min_age": 21,
+        "max_age": 60,
+        "income_limit": 1800000,
+        "occupation": [
+            "Employee"
+        ],
+        "tags": [
+            "Housing",
+            "Finance"
+        ],
+        "keywords": [
+            "bank",
+            "interest"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 121,
+        "name": "Kasturba Gandhi Balika Vidyalaya",
+        "category": "Education",
+        "benefit": "Residential schools for girls from disadvantaged groups.",
+        "min_age": 10,
+        "max_age": 16,
+        "income_limit": 100000,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "Women",
+            "Education"
+        ],
+        "keywords": [
+            "girl",
+            "school"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 122,
+        "name": "MGNREGA",
+        "category": "Employment",
+        "benefit": "100 days of guaranteed wage employment yearly.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "Unemployed"
+        ],
+        "tags": [
+            "Rural",
+            "Labour"
+        ],
+        "keywords": [
+            "village",
+            "work"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 123,
+        "name": "PM SVANidhi",
+        "category": "Employment",
+        "benefit": "Collateral-free working capital loan to street vendors.",
+        "min_age": 18,
+        "income_limit": 500000,
+        "occupation": [
+            "Self-Employed"
+        ],
+        "tags": [
+            "Business",
+            "Street Vendor"
+        ],
+        "keywords": [
+            "cart",
+            "market"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 124,
+        "name": "Sovereign Gold Bond Scheme",
+        "category": "Finance",
+        "benefit": "Investment in gold with annual interest and tax benefits.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Finance",
+            "Investment"
+        ],
+        "keywords": [
+            "gold",
+            "bank"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 125,
+        "name": "Swachh Bharat Abhiyan (Gramin)",
+        "category": "Welfare",
+        "benefit": "Financial incentive for constructing household toilets.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Rural",
+            "Sanitation"
+        ],
+        "keywords": [
+            "toilet",
+            "cleanly"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 126,
+        "name": "PM Garib Kalyan Anna Yojana",
+        "category": "Welfare",
+        "benefit": "Free foodgrains support to NFSA beneficiaries.",
+        "min_age": 0,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Food",
+            "Welfare"
+        ],
+        "keywords": [
+            "ration",
+            "grain"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 127,
+        "name": "Atal Bhujal Yojana",
+        "category": "Agriculture",
+        "benefit": "Sustainable groundwater management through community participation.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Water",
+            "Agriculture"
+        ],
+        "keywords": [
+            "well",
+            "ground"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 128,
+        "name": "Rashtriya Krishi Vikas Yojana",
+        "category": "Agriculture",
+        "benefit": "Agri-business incubation and holistic agri development.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer",
+            "Entrepreneur"
+        ],
+        "tags": [
+            "Business",
+            "Agriculture"
+        ],
+        "keywords": [
+            "startup",
+            "farming"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 129,
+        "name": "Mid-Day Meal Scheme",
+        "category": "Education",
+        "benefit": "Free lunch for students in government schools.",
+        "min_age": 6,
+        "max_age": 14,
+        "income_limit": 9999999,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "Education",
+            "Food"
+        ],
+        "keywords": [
+            "lunch",
+            "school"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 130,
+        "name": "Rashtriya Swasthya Bima Yojana",
+        "category": "Health",
+        "benefit": "Smart card-based cashless health insurance for BPL.",
+        "min_age": 0,
+        "income_limit": 100000,
+        "occupation": [
+            "Labour"
+        ],
+        "tags": [
+            "Health",
+            "Insurance"
+        ],
+        "keywords": [
+            "card",
+            "medicine"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 131,
+        "name": "Integrated Child Development Services",
+        "category": "Health",
+        "benefit": "Supplementary nutrition and healthcare for toddlers.",
+        "min_age": 0,
+        "max_age": 6,
+        "income_limit": 500000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Childhood"
+        ],
+        "keywords": [
+            "anganwadi",
+            "food"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 132,
+        "name": "PM Yuva Yojana",
+        "category": "Education",
+        "benefit": "Mentorship scheme for young authors of India.",
+        "min_age": 18,
+        "max_age": 30,
+        "income_limit": 9999999,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "Education",
+            "Art"
+        ],
+        "keywords": [
+            "books",
+            "writer"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 133,
+        "name": "Mahila Coir Yojana",
+        "category": "Welfare",
+        "benefit": "Subsidy for coir processing machinery for women.",
+        "min_age": 18,
+        "income_limit": 500000,
+        "occupation": [
+            "Self-Employed"
+        ],
+        "tags": [
+            "Women",
+            "Industry"
+        ],
+        "keywords": [
+            "coir",
+            "factory"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 134,
+        "name": "Paramparagat Krishi Vikas Yojana",
+        "category": "Agriculture",
+        "benefit": "Promotion of organic farming and certification.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Agriculture",
+            "Organic"
+        ],
+        "keywords": [
+            "nature",
+            "soil"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 135,
+        "name": "PM Daksh Yojana",
+        "category": "Employment",
+        "benefit": "Skill training for SCs, OBCs and Sanitation workers.",
+        "min_age": 18,
+        "max_age": 45,
+        "income_limit": 300000,
+        "occupation": [
+            "Unemployed"
+        ],
+        "tags": [
+            "Skill",
+            "Social Justice"
+        ],
+        "keywords": [
+            "training",
+            "jobs"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 136,
+        "name": "Beti Bachao Beti Padhao",
+        "category": "Welfare",
+        "benefit": "Ensuring survival, protection and education of girls.",
+        "min_age": 0,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Women",
+            "Education"
+        ],
+        "keywords": [
+            "girl",
+            "rights"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 137,
+        "name": "Saubhagya Scheme",
+        "category": "Welfare",
+        "benefit": "Free electricity connection to all willing poor households.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Energy",
+            "Rural"
+        ],
+        "keywords": [
+            "light",
+            "power"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 138,
+        "name": "PM Employment Generation Program",
+        "category": "Employment",
+        "benefit": "Subsidy for setting up micro-enterprises.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Self-Employed"
+        ],
+        "tags": [
+            "Business",
+            "Subsidy"
+        ],
+        "keywords": [
+            "loan",
+            "setup"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 139,
+        "name": "Pradhan Mantri Shram Yogi Maandhan",
+        "category": "Welfare",
+        "benefit": "Pension scheme for unorganized workers like rickshaw pullers.",
+        "min_age": 18,
+        "max_age": 40,
+        "income_limit": 180000,
+        "occupation": [
+            "Labour"
+        ],
+        "tags": [
+            "Pension",
+            "Labour"
+        ],
+        "keywords": [
+            "rickshaw",
+            "street"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 140,
+        "name": "Vadhan Yojana",
+        "category": "Agriculture",
+        "benefit": "Value addition for forest produce to benefit tribals.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Forest",
+            "Tribal"
+        ],
+        "keywords": [
+            "trees",
+            "tribal"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 141,
+        "name": "Pradhan Mantri Kaushal Kendra",
+        "category": "Education",
+        "benefit": "State-of-the-art training centers in every district.",
+        "min_age": 15,
+        "income_limit": 9999999,
+        "occupation": [
+            "Student"
+        ],
+        "tags": [
+            "Education",
+            "Skill"
+        ],
+        "keywords": [
+            "learn",
+            "center"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 142,
+        "name": "Uala Plus",
+        "category": "Health",
+        "benefit": "Doorstep delivery of health services in high priority areas.",
+        "min_age": 0,
+        "income_limit": 300000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Rural"
+        ],
+        "keywords": [
+            "clinic",
+            "village"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 143,
+        "name": "PM Gati Shakti",
+        "category": "Employment",
+        "benefit": "Next-gen infrastructure master plan for job creation.",
+        "min_age": 21,
+        "income_limit": 9999999,
+        "occupation": [
+            "Entrepreneur"
+        ],
+        "tags": [
+            "Jobs",
+            "Infrastructure"
+        ],
+        "keywords": [
+            "build",
+            "future"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 144,
+        "name": "Antyodaya Anna Yojana",
+        "category": "Welfare",
+        "benefit": "Highly subsidized foodgrains for the poorest families.",
+        "min_age": 0,
+        "income_limit": 50000,
+        "occupation": [
+            "Labour"
+        ],
+        "tags": [
+            "Food",
+            "BPL"
+        ],
+        "keywords": [
+            "rice",
+            "wheat"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 145,
+        "name": "Drones for Farmers",
+        "category": "Agriculture",
+        "benefit": "Subsidy on drones for crop assessment and spraying.",
+        "min_age": 21,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Tech",
+            "Agriculture"
+        ],
+        "keywords": [
+            "drone",
+            "spray"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 146,
+        "name": "Smart City Mission",
+        "category": "Housing",
+        "benefit": "Improving city life and housing through technology.",
+        "min_age": 0,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Urban",
+            "Tech"
+        ],
+        "keywords": [
+            "city",
+            "modern"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 147,
+        "name": "PM Mitra Yojana",
+        "category": "Employment",
+        "benefit": "Setting up world-class textile parks for job growth.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Employee"
+        ],
+        "tags": [
+            "Industrial",
+            "Jobs"
+        ],
+        "keywords": [
+            "cloth",
+            "factory"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 148,
+        "name": "Jal Jeevan Mission",
+        "category": "Welfare",
+        "benefit": "Tap water connection for every rural household.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Water",
+            "Rural"
+        ],
+        "keywords": [
+            "tap",
+            "clean"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 149,
+        "name": "Pradhan Mantri Bhartiya Janaushadhi",
+        "category": "Health",
+        "benefit": "Quality generic medicines at affordable prices.",
+        "min_age": 0,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Medicine"
+        ],
+        "keywords": [
+            "pharmacy",
+            "medical"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 150,
+        "name": "PM Van Dhan Scheme",
+        "category": "Agriculture",
+        "benefit": "Formation of tribal clusters for forest produce.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "Farmer"
+        ],
+        "tags": [
+            "Tribal",
+            "Welfare"
+        ],
+        "keywords": [
+            "forest",
+            "produce"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 151,
+        "name": "PM Garib Kalyan Anna Yojana",
+        "category": "Welfare",
+        "benefit": "Free foodgrains support to NFSA beneficiaries.",
+        "min_age": 0,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Food",
+            "Welfare"
+        ],
+        "keywords": [
+            "ration",
+            "grain"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 152,
+        "name": "Antyodaya Anna Yojana",
+        "category": "Welfare",
+        "benefit": "Highly subsidized foodgrains for the poorest families.",
+        "min_age": 0,
+        "income_limit": 50000,
+        "occupation": [
+            "Labour"
+        ],
+        "tags": [
+            "Food",
+            "BPL"
+        ],
+        "keywords": [
+            "rice",
+            "wheat"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 153,
+        "name": "National Social Assistance Program",
+        "category": "Welfare",
+        "benefit": "Financial assistance to elderly, widows and disabled.",
+        "min_age": 60,
+        "income_limit": 100000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Pension",
+            "Welfare"
+        ],
+        "keywords": [
+            "old",
+            "widow"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 154,
+        "name": "Aam Admi Bima Yojana",
+        "category": "Welfare",
+        "benefit": "Life insurance for rural landless households.",
+        "min_age": 18,
+        "max_age": 59,
+        "income_limit": 200000,
+        "occupation": [
+            "Labour"
+        ],
+        "tags": [
+            "Insurance",
+            "Welfare"
+        ],
+        "keywords": [
+            "life",
+            "security"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 155,
+        "name": "Rashtriya Vayoshri Yojana",
+        "category": "Welfare",
+        "benefit": "Physical aids and assisted-living devices for Senior Citizens.",
+        "min_age": 60,
+        "income_limit": 150000,
+        "occupation": [
+            "All"
+        ],
+        "tags": [
+            "Health",
+            "Senior Citizen"
+        ],
+        "keywords": [
+            "elderly",
+            "support"
+        ],
+        "isCentral": true,
+        "state": "Central"
+    },
+    {
+        "id": 201,
+        "name": "YSR Rythu Bharosa",
+        "category": "Agriculture",
+        "benefit": "Financial assistance of ₹13,500 per year to farmers.",
+        "min_age": 18,
+        "income_limit": 1000000,
+        "occupation": [
+            "Farmer"
+        ],
+        "state": "Andhra Pradesh",
+        "isCentral": false,
+        "tags": [
+            "Farmer",
+            "AP",
+            "Financial Aid"
+        ],
+        "keywords": [
+            "money",
+            "crop",
+            "telugu"
+        ]
+    },
+    {
+        "id": 202,
+        "name": "Amma Vodi",
+        "category": "Education",
+        "benefit": "₹15,000 annual financial assistance to mothers for schooling.",
+        "min_age": 18,
+        "income_limit": 250000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Andhra Pradesh",
+        "isCentral": false,
+        "tags": [
+            "Mother",
+            "Education",
+            "Scholarship"
+        ],
+        "keywords": [
+            "school",
+            "children",
+            "feee"
+        ]
+    },
+    {
+        "id": 203,
+        "name": "Rythu Bandhu",
+        "category": "Agriculture",
+        "benefit": "Investment support of ₹10,000 per acre per year.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "state": "Telangana",
+        "isCentral": false,
+        "tags": [
+            "Farmer",
+            "TS",
+            "Investment"
+        ],
+        "keywords": [
+            "land",
+            "seeds",
+            "fertilizer"
+        ]
+    },
+    {
+        "id": 204,
+        "name": "Kalyana Lakshmi / Shaadi Mubarak",
+        "category": "Welfare",
+        "benefit": "Financial assistance of ₹1,00,116 for marriage of girls.",
+        "min_age": 18,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Telangana",
+        "isCentral": false,
+        "tags": [
+            "Women",
+            "Marriage",
+            "Welfare"
+        ],
+        "keywords": [
+            "wedding",
+            "girl",
+            "money"
+        ]
+    },
+    {
+        "id": 205,
+        "name": "Gruha Lakshmi Scheme",
+        "category": "Welfare",
+        "benefit": "₹2,000 monthly allowance to women heads of families.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "state": "Karnataka",
+        "isCentral": false,
+        "tags": [
+            "Women",
+            "Allowance",
+            "Family"
+        ],
+        "keywords": [
+            "monthly",
+            "kannada",
+            "money"
+        ]
+    },
+    {
+        "id": 206,
+        "name": "Yuva Nidhi",
+        "category": "Employment",
+        "benefit": "Unemployment stipend of ₹3,000 for graduates.",
+        "min_age": 21,
+        "max_age": 35,
+        "income_limit": 9999999,
+        "occupation": [
+            "Unemployed"
+        ],
+        "state": "Karnataka",
+        "isCentral": false,
+        "tags": [
+            "Stipend",
+            "Youth",
+            "Jobs"
+        ],
+        "keywords": [
+            "degree",
+            "unemployed",
+            "support"
+        ]
+    },
+    {
+        "id": 207,
+        "name": "Karunya Health Care Scheme",
+        "category": "Health",
+        "benefit": "Healthcare assistance for poor families through lotteries.",
+        "min_age": 0,
+        "income_limit": 300000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Kerala",
+        "isCentral": false,
+        "tags": [
+            "Health",
+            "Insurance",
+            "Medical"
+        ],
+        "keywords": [
+            "hospital",
+            "treatment",
+            "poor"
+        ]
+    },
+    {
+        "id": 208,
+        "name": "Subhiksha Keralam",
+        "category": "Agriculture",
+        "benefit": "Promotion of integrated farming for food self-sufficiency.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "Farmer"
+        ],
+        "state": "Kerala",
+        "isCentral": false,
+        "tags": [
+            "Farming",
+            "Food",
+            "Production"
+        ],
+        "keywords": [
+            "agriculture",
+            "vegetables",
+            "local"
+        ]
+    },
+    {
+        "id": 209,
+        "name": "KALIA Scheme",
+        "category": "Agriculture",
+        "benefit": "Financial assistance for small farmers and landless laborers.",
+        "min_age": 18,
+        "income_limit": 500000,
+        "occupation": [
+            "Farmer",
+            "Labour"
+        ],
+        "state": "Odisha",
+        "isCentral": false,
+        "tags": [
+            "Farmer",
+            "Labour",
+            "Assistance"
+        ],
+        "keywords": [
+            "crop",
+            "loan",
+            "odissi"
+        ]
+    },
+    {
+        "id": 210,
+        "name": "Biju Swasthya Kalyan Yojana",
+        "category": "Health",
+        "benefit": "Cashless healthcare coverage up to ₹5 Lakh/family.",
+        "min_age": 0,
+        "income_limit": 500000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Odisha",
+        "isCentral": false,
+        "tags": [
+            "Health",
+            "Cashless",
+            "Insurance"
+        ],
+        "keywords": [
+            "hospital",
+            "card",
+            "smart"
+        ]
+    },
+    {
+        "id": 211,
+        "name": "Chiranjeevi Health Insurance",
+        "category": "Health",
+        "benefit": "Health insurance cover up to ₹25 Lakh for all families.",
+        "min_age": 0,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "state": "Rajasthan",
+        "isCentral": false,
+        "tags": [
+            "Health",
+            "Rajasthan",
+            "Insurance"
+        ],
+        "keywords": [
+            "hospital",
+            "free",
+            "medical"
+        ]
+    },
+    {
+        "id": 212,
+        "name": "Indira Gandhi Urban Employment Guarantee",
+        "category": "Employment",
+        "benefit": "100 days of guaranteed work for urban residents.",
+        "min_age": 18,
+        "max_age": 60,
+        "income_limit": 9999999,
+        "occupation": [
+            "Unemployed"
+        ],
+        "state": "Rajasthan",
+        "isCentral": false,
+        "tags": [
+            "Jobs",
+            "Urban",
+            "Guaranteed"
+        ],
+        "keywords": [
+            "work",
+            "city",
+            "labour"
+        ]
+    },
+    {
+        "id": 213,
+        "name": "Shravan Tirthdarshan Yojana",
+        "category": "Welfare",
+        "benefit": "Subsidy for senior citizens for visiting pilgrimage sites.",
+        "min_age": 60,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "state": "Gujarat",
+        "isCentral": false,
+        "tags": [
+            "Senior Citizen",
+            "Travel",
+            "Subsidy"
+        ],
+        "keywords": [
+            "pilgrim",
+            "temple",
+            "gujarati"
+        ]
+    },
+    {
+        "id": 214,
+        "name": "Vahli Dikri Yojana",
+        "category": "Welfare",
+        "benefit": "Financial incentives for girl children at various stages.",
+        "min_age": 0,
+        "income_limit": 200000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Gujarat",
+        "isCentral": false,
+        "tags": [
+            "Girl",
+            "Education",
+            "Welfare"
+        ],
+        "keywords": [
+            "daughter",
+            "birth",
+            "school"
+        ]
+    },
+    {
+        "id": 215,
+        "name": "Ladli Behna Yojana",
+        "category": "Welfare",
+        "benefit": "Monthly financial aid of ₹1,250 for women.",
+        "min_age": 21,
+        "max_age": 60,
+        "income_limit": 250000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Madhya Pradesh",
+        "isCentral": false,
+        "tags": [
+            "Women",
+            "Aid",
+            "Monthly"
+        ],
+        "keywords": [
+            "sister",
+            "money",
+            "welfare"
+        ]
+    },
+    {
+        "id": 216,
+        "name": "Mukhyamantri Medhavi Vidyarthi Yojana",
+        "category": "Education",
+        "benefit": "Full scholarship for higher education to bright students.",
+        "min_age": 16,
+        "income_limit": 600000,
+        "occupation": [
+            "Student"
+        ],
+        "state": "Madhya Pradesh",
+        "isCentral": false,
+        "tags": [
+            "Scholarship",
+            "College",
+            "Students"
+        ],
+        "keywords": [
+            "fees",
+            "higher",
+            "merit"
+        ]
+    },
+    {
+        "id": 217,
+        "name": "Magalir Urimai Thogai",
+        "category": "Welfare",
+        "benefit": "₹1,000 monthly assistance to women heads of households.",
+        "min_age": 18,
+        "income_limit": 250000,
+        "occupation": [
+            "All"
+        ],
+        "state": "Tamil Nadu",
+        "isCentral": false,
+        "tags": [
+            "Women",
+            "Assistance",
+            "TN"
+        ],
+        "keywords": [
+            "monthly",
+            "tamil",
+            "ration"
+        ]
+    },
+    {
+        "id": 218,
+        "name": "Jivhala Loan Scheme",
+        "category": "Welfare",
+        "benefit": "Personal loans for prison inmates to support families.",
+        "min_age": 18,
+        "income_limit": 9999999,
+        "occupation": [
+            "All"
+        ],
+        "state": "Maharashtra",
+        "isCentral": false,
+        "tags": [
+            "Prisoners",
+            "Family",
+            "Loan"
+        ],
+        "keywords": [
+            "jail",
+            "support",
+            "marathi"
+        ]
+    }
+]

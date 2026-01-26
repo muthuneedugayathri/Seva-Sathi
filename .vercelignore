@@ -1,0 +1,7 @@
+.git
+.firebase
+functions
+node_modules
+.vscode
+.idea
+*.log

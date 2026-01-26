@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Saved Schemes - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #f8fbff;
+            color: #1A1C20;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Horizontal Navigation Bar */
+        .top-nav {
+            background: white;
+            border-bottom: 1px solid #E3E8EE;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #1A73E8;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .nav-logo .material-icons {
+            font-size: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #5F6368;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #F8FAFC;
+            color: #1A73E8;
+        }
+
+        .nav-link.active {
+            background: #E8F0FE;
+            color: #1A73E8;
+            font-weight: 600;
+        }
+
+        .nav-link .material-icons {
+            font-size: 20px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1A73E8;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+
+        .profile-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            min-width: 200px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #1A1C20;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #F8FAFC;
+        }
+
+        /* Page Container */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        .page-header {
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 8px 0;
+            color: #1A1C20;
+        }
+
+        .page-header p {
+            font-size: 1.05rem;
+            color: #5F6368;
+            margin: 0;
+        }
+
+        /* Scheme Cards Grid */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .scheme-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            position: relative;
+            border: 1px solid #E3E8EE;
+        }
+
+        .scheme-card:hover {
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .category-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1A73E8;
+            background: #E8F0FE;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        .bookmark-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1A73E8;
+            padding: 4px;
+            transition: transform 0.2s;
+        }
+
+        .bookmark-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .bookmark-btn .material-icons {
+            font-size: 24px;
+        }
+
+        .scheme-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: #1A1C20;
+        }
+
+        .scheme-card p {
+            font-size: 0.9rem;
+            color: #5F6368;
+            line-height: 1.6;
+            margin: 0 0 1.5rem 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-details {
+            flex: 1;
+            background: #F1F5F9;
+            color: #1A1C20;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-details:hover {
+            background: #E2E8F0;
+        }
+
+        .btn-apply {
+            flex: 1.5;
+            background: #34A853;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-apply:hover {
+            background: #2D9348;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .empty-icon {
+            width: 120px;
+            height: 120px;
+            background: #F8FAFC;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .empty-icon .material-icons {
+            font-size: 64px;
+            color: #CBD5E1;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1A1C20;
+            margin: 0 0 12px 0;
+        }
+
+        .empty-state p {
+            font-size: 1rem;
+            color: #64748B;
+            margin: 0 0 2rem 0;
+        }
+
+        .btn-primary {
+            background: #1A73E8;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #1557B0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-link span:not(.material-icons) {
+                display: none;
+            }
+
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Horizontal Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="index.html" class="nav-logo">
+                <span class="material-icons">handshake</span>
+                <span>Seva Sathi</span>
+            </a>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">
+                    <span class="material-icons">explore</span>
+                    <span>Explore Schemes</span>
+                </a>
+                <a href="bookmarks.html" class="nav-link active">
+                    <span class="material-icons">bookmark</span>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#" class="nav-link" onclick="SevaSathiAI.toggleState(true); return false;">
+                    <span class="material-icons">chat</span>
+                    <span>Chatbot</span>
+                </a>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-auth-wrapper" style="position: relative;">
+                <a href="login.html" class="login-btn" id="loginBtn"
+                    style="text-decoration: none; padding: 10px 24px; border-radius: 100px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                    Login
+                </a>
+                <div id="profileDropdownHome"
+                    style="position: absolute; top: 50px; right: 0; background: white; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); min-width: 200px; display: none; overflow: hidden; border: 1px solid #E3E8EE;">
+                    <a href="profile.html" class="dropdown-item">
+                        <span class="material-icons">account_circle</span>
+                        <span>My Profile</span>
+                    </a>
+                    <a href="onboarding.html" class="dropdown-item">
+                        <span class="material-icons">settings</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" onclick="Auth.logout(); return false;" class="dropdown-item"
+                        style="color: #EA4335; font-weight: 600;">
+                        <span class="material-icons">logout</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div class="page-container">
+        <div class="page-header">
+            <h1>My Saved Schemes</h1>
+            <p>Access your bookmarked government schemes quickly.</p>
+        </div>
+
+        <div id="bookmarksGrid" class="schemes-grid">
+            <!-- Bookmarked schemes will be loaded here -->
+        </div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">
+                <span class="material-icons">bookmark_border</span>
+            </div>
+            <h2>You haven't saved any schemes yet.</h2>
+            <p>Start exploring and bookmark schemes that interest you to see them here.</p>
+            <a href="home.html" class="btn-primary">
+                <span class="material-icons">explore</span>
+                <span>Explore Schemes</span>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firestore-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Close dropdown when clicking outside
+        window.addEventListener('click', function (e) {
+            if (!e.target.closest('#loginBtn')) {
+                const dropdown = document.getElementById('profileDropdownHome');
+                if (dropdown && dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadBookmarkedSchemes();
+        });
+
+        async function loadBookmarkedSchemes() {
+            const bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
+            const grid = document.getElementById('bookmarksGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (bookmarks.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            // Fetch all schemes from API
+            try {
+                const response = await fetch('/api', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                const result = await response.json();
+                const allSchemes = result.schemes || [];
+
+                // Filter to only bookmarked schemes
+                const bookmarkedSchemes = allSchemes.filter(s => bookmarks.includes(s.id));
+
+                if (bookmarkedSchemes.length === 0) {
+                    grid.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                grid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                grid.innerHTML = bookmarkedSchemes.map(createBookmarkCard).join('');
+            } catch (error) {
+                console.error('Error loading bookmarks:', error);
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+            }
+        }
+
+        function createBookmarkCard(scheme) {
+            return `
+                <div class="scheme-card">
+                    <div class="card-header">
+                        <span class="category-badge">${scheme.category}</span>
+                        <button class="bookmark-btn" onclick="removeBookmark(${scheme.id})">
+                            <span class="material-icons">bookmark</span>
+                        </button>
+                    </div>
+                    <h3>${scheme.name}</h3>
+                    <p>${scheme.benefit.substring(0, 120)}${scheme.benefit.length > 120 ? '...' : ''}</p>
+                    <div class="card-actions">
+                        <a href="scheme-details.html?id=${scheme.id}" class="btn-details">View Details</a>
+                        <button class="btn-apply" onclick="applyToScheme(${scheme.id})">Apply Now</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function removeBookmark(id) {
+            let bookmarks = JSON.parse(localStorage.getItem('bookmarks')) || [];
+            bookmarks = bookmarks.filter(b => b !== id);
+            localStorage.setItem('bookmarks', JSON.stringify(bookmarks));
+            loadBookmarkedSchemes();
+        }
+
+        function applyToScheme(id) {
+            let count = parseInt(localStorage.getItem('appliedCount') || 0);
+            localStorage.setItem('appliedCount', count + 1);
+            alert('Redirecting to Official Government Portal...');
+        }
+    </script>
+</body>
+
+</html>

@@ -4,72 +4,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seva Sathi - Government Scheme Finder</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Find Your Schemes - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-
-    <!-- Custom Styles -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firestore-utils.js"></script>
     <script src="js/auth.js"></script>
     <script>
-        // Protect this route
         Auth.checkSession();
     </script>
+    <style>
+        body {
+            background: #F8F9FA;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-top: 80px;
+            /* Account for fixed navbar */
+        }
+
+        .finder-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .finder-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .finder-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #1A1C20;
+            margin-bottom: 1rem;
+        }
+
+        .finder-hero p {
+            font-size: 1.1rem;
+            color: #5F6368;
+            line-height: 1.6;
+        }
+
+        .finder-form {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1A1C20;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E3E8EE;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #1A1C20;
+            background: white;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1A73E8;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1A73E8 0%, #1557B0 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.3);
+        }
+
+        .results-section {
+            margin-top: 3rem;
+            display: none;
+        }
+
+        .results-header {
+            background: linear-gradient(135deg, #E8F0FE 0%, #F8FAFC 100%);
+            border: 1px solid #1A73E8;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .results-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1A1C20;
+            margin-bottom: 0.5rem;
+        }
+
+        .results-header p {
+            color: #5F6368;
+            font-size: 1rem;
+        }
+
+        .schemes-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .finder-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .finder-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <!-- Sendle Style Navbar (Authenticated) -->
-    <nav class="sendle-nav">
-        <div style="display: flex; align-items: center;">
-            <a href="index.html"
-                style="font-size: 24px; font-weight: 800; color: #5f6368; text-decoration: none; display: flex; align-items: center; gap: 8px;">
-                <span class="material-icons" style="color: #4285F4;">handshake</span>
-                <span style="color: #4285F4;">Seva</span><span style="color: #34A853;">Sathi</span>
-            </a>
-        </div>
-        <div class="sendle-nav-links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html" style="color: var(--md-sys-color-primary); font-weight: 700;">Find Ur Scheme</a>
-            <a href="#chatbot">Talk with Us</a>
-            <a href="profile.html">My Profile</a>
-            <a href="#" onclick="Auth.logout()" class="btn-text" style="color: #666; margin-left: 20px;">
-                Logout <span class="material-icons" style="font-size:16px; vertical-align:middle;">logout</span>
-            </a>
+    <!-- Mesh Background -->
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="bg-accent"></div>
+
+    <!-- Navbar -->
+    <nav class="main-nav glass-nav"
+        style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <a href="index.html" class="nav-logo">
+            <span class="material-icons" style="font-size: 32px;">handshake</span>
+            <span style="font-weight: 900; font-size: 1.5rem;">Seva Sathi</span>
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link" style="color: #5F6368;">Explore Schemes</a>
+            <a href="dashboard.html" class="nav-link" style="color: #1A73E8; font-weight: 700;">Find Ur Scheme</a>
+            <a href="profile.html" class="nav-link">My Profile</a>
+            <button onclick="Auth.logout()" class="login-btn" style="background: #EA4335;">
+                <span class="material-icons" style="font-size: 18px;">logout</span>
+                Logout
+            </button>
         </div>
     </nav>
 
-    <main>
-        <section class="hero">
-            <div class="container">
-                <h2>Find schemes made for you</h2>
-                <p>Seva Sathi uses AI to match you with the perfect government schemes across India based on your
-                    profile.</p>
+    <div class="finder-container">
+        <!-- Hero Section -->
+        <div class="finder-hero">
+            <h1>Welcome back, <span id="userName" style="color: #1A73E8;">Citizen</span></h1>
+            <p>Seva Sathi uses AI to match you with the perfect government schemes based on your profile details.</p>
+        </div>
 
-                <form id="scheme-form" class="scheme-form">
-                    <div class="form-group">
-                        <label for="age">Age</label>
-                        <input type="number" id="age" name="age" placeholder="e.g. 25" required>
-                    </div>
+        <!-- Finder Form -->
+        <div class="finder-form">
+            <form id="schemeFinderForm">
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age" placeholder="e.g. 25" required>
+                </div>
 
+                <div class="form-row">
                     <div class="form-group">
-                        <label for="gender">Gender</label>
-                        <select id="gender" name="gender">
+                        <label>Gender</label>
+                        <select id="gender" required>
                             <option value="">Select Gender</option>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
-                            <option value="Transgender">Transgender</option>
+                            <option value="Other">Other</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="state">State / UT</label>
-                        <select id="state" name="state" required>
+                        <label>State / UT</label>
+                        <select id="state" required>
                             <option value="">Select State</option>
-                            <option value="All India">All India (Central)</option>
                             <option value="Andhra Pradesh">Andhra Pradesh</option>
                             <option value="Arunachal Pradesh">Arunachal Pradesh</option>
                             <option value="Assam">Assam</option>
@@ -98,28 +259,31 @@
                             <option value="Uttar Pradesh">Uttar Pradesh</option>
                             <option value="Uttarakhand">Uttarakhand</option>
                             <option value="West Bengal">West Bengal</option>
-                            <!-- Add UTs as needed -->
                         </select>
                     </div>
+                </div>
 
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">General</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="OBC">OBC</option>
+                        <option value="EWS">EWS</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
                     <div class="form-group">
-                        <label for="category">Category</label>
-                        <select id="category" name="category">
-                            <option value="General">General</option>
-                            <option value="OBC">OBC</option>
-                            <option value="SC">SC</option>
-                            <option value="ST">ST</option>
-                        </select>
+                        <label>Annual Family Income (₹)</label>
+                        <input type="number" id="income" placeholder="e.g. 150000" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="income">Annual Family Income (₹)</label>
-                        <input type="number" id="income" name="income" placeholder="e.g. 150000">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="education">Education</label>
-                        <select id="education" name="education">
+                        <label>Education</label>
+                        <select id="education" required>
+                            <option value="">Select Education</option>
                             <option value="Below 10th">Below 10th</option>
                             <option value="10th Pass">10th Pass</option>
                             <option value="12th Pass">12th Pass</option>
@@ -127,37 +291,70 @@
                             <option value="Post Graduate">Post Graduate</option>
                         </select>
                     </div>
+                </div>
 
-                    <div class="form-group full-width">
-                        <label for="occupation">Occupation</label>
-                        <select id="occupation" name="occupation">
-                            <option value="Student">Student</option>
-                            <option value="Unemployed">Unemployed</option>
-                            <option value="Farmer">Farmer</option>
-                            <option value="Self Employed">Self Employed</option>
-                            <option value="Salaried">Salaried</option>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label>Occupation</label>
+                    <select id="occupation" required>
+                        <option value="">Select Occupation</option>
+                        <option value="Student">Student</option>
+                        <option value="Farmer">Farmer</option>
+                        <option value="Self-Employed">Self-Employed</option>
+                        <option value="Salaried">Salaried</option>
+                        <option value="Unemployed">Unemployed</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                </div>
 
-                    <div class="form-group full-width">
-                        <button type="submit" class="btn-primary">
-                            <span class="material-icons">search</span>
-                            Find Schemes
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </section>
+                <button type="submit" class="submit-btn">
+                    <span class="material-icons">search</span>
+                    Find Schemes
+                </button>
+            </form>
+        </div>
+    </div>
 
-        <section id="results-section" class="container">
-            <div id="results-container" class="results-grid">
-                <!-- Results will be injected here via JS -->
-            </div>
-        </section>
-    </main>
+    <script src="js/script.js"></script>
+    <script>
+        document.getElementById('schemeFinderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
 
-    <!-- App Logic -->
-    <script src="js/app.js"></script>
+            const profile = {
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                state: document.getElementById('state').value,
+                category: document.getElementById('category').value,
+                income: parseInt(document.getElementById('income').value),
+                education: document.getElementById('education').value,
+                occupation: document.getElementById('occupation').value
+            };
+
+            // Save to localStorage
+            localStorage.setItem('userProfile', JSON.stringify(profile));
+
+            // Save to Firestore
+            const user = Auth.getUser();
+            if (user && window.FirestoreUtils) {
+                const userId = user.email || user.name;
+                await window.FirestoreUtils.saveUserProfile(userId, profile);
+            }
+
+            // Redirect to Explore Schemes page with personalized recommendations
+            window.location.href = 'home.html';
+        });
+
+        // Load saved profile if exists
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedProfile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            if (savedProfile.age) document.getElementById('age').value = savedProfile.age;
+            if (savedProfile.gender) document.getElementById('gender').value = savedProfile.gender;
+            if (savedProfile.state) document.getElementById('state').value = savedProfile.state;
+            if (savedProfile.category) document.getElementById('category').value = savedProfile.category;
+            if (savedProfile.income) document.getElementById('income').value = savedProfile.income;
+            if (savedProfile.education) document.getElementById('education').value = savedProfile.education;
+            if (savedProfile.occupation) document.getElementById('occupation').value = savedProfile.occupation;
+        });
+    </script>
 </body>
 
 </html>

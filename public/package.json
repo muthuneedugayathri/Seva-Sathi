@@ -1,0 +1,8 @@
+{
+    "name": "auto-gover",
+    "version": "1.0.0",
+    "dependencies": {
+        "firebase-admin": "^13.6.0",
+        "@google-cloud/vertexai": "^0.4.0"
+    }
+}

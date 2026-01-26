@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let schemesToReturn = [];
 
         // --- MODE SELECTION ---
-        const USE_REAL_BACKEND = true; // Set to TRUE once you have installed Node.js & deployed Functions
+        const USE_REAL_BACKEND = false; // Reverting to Prototype Mode so it works immediately for you
         // ----------------------
 
         try {

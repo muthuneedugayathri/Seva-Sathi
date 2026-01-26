@@ -4,315 +4,721 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seva Sathi - Government Scheme Finder</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <title>Seva Sathi - Official Government Schemes Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-
     <style>
-        /* Landing Page Specific Styles */
-        .landing-hero {
-            min-height: 80vh;
+        :root {
+            --nav-height: 85px;
+            --primary-blue: #1A73E8;
+            --primary-green: #34A853;
+            --slate-depth: #1a1c20;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            background-color: #fff;
+            color: var(--slate-depth);
+        }
+
+        /* Navbar Refinement */
+        .main-nav {
+            height: var(--nav-height);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 6%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .main-nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            height: 75px;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .nav-logo {
             display: flex;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: linear-gradient(135deg, #ffffff 0%, var(--color-pale-cyan) 100%);
-            padding: 2rem;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary-blue);
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
         }
 
-        .landing-content h1 {
-            font-size: 3.5rem;
-            color: #00838F;
-            /* Dark Cyan */
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        .landing-content p {
-            font-size: 1.25rem;
-            color: #546E7A;
-            max-width: 700px;
-            margin: 0 auto 3rem;
-            line-height: 1.6;
-        }
-
-        .cta-group {
+        .nav-links {
             display: flex;
-            gap: 1.5rem;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--primary-blue);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .login-btn {
+            background: var(--primary-blue);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(26, 115, 232, 0.2);
+        }
+
+        .login-btn:hover {
+            background: #1557b0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        /* Advanced Hero Layout */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            padding: 0 8% 0 6%;
+            gap: 60px;
+            background: radial-gradient(circle at top right, #f0f7ff 0%, #ffffff 60%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            text-align: left;
+            z-index: 2;
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-right {
+            position: relative;
+            display: flex;
             justify-content: center;
+            align-items: center;
+            z-index: 2;
+            animation: fadeInRight 1s ease-out;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.06);
+            transition: all 0.5s ease;
+        }
+
+        .hero-image-container:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 50px 120px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            border-radius: 30px;
+            display: block;
+        }
+
+        /* Floating UI Badges */
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 14px 24px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--slate-depth);
+            z-index: 3;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .badge-1 {
+            top: 8%;
+            left: -12%;
+            animation-delay: 0s;
+        }
+
+        .badge-2 {
+            bottom: 12%;
+            right: -8%;
+            animation-delay: 1.5s;
+        }
+
+        .badge-3 {
+            top: 45%;
+            right: -18%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Mesh BG & Accent Shapes */
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .accent-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            animation: pulse 8s infinite alternate;
+        }
+
+        .shape-1 {
+            width: 600px;
+            height: 600px;
+            background: #E8F0FE;
+            top: -200px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: #E6F4EA;
+            bottom: -150px;
+            left: -100px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        /* Typography */
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 50%, var(--primary-blue) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.35rem;
+            color: #5f6368;
+            margin-bottom: 50px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        /* Buttons Portfolio */
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .btn-primary-green {
+            background: var(--primary-green);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(52, 168, 83, 0.25);
+        }
+
+        .btn-primary-green:hover {
+            background: #2d9249;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(52, 168, 83, 0.35);
         }
 
         .btn-outline {
-            background: white;
-            color: var(--md-sys-color-primary);
-            border: 2px solid var(--md-sys-color-primary);
+            padding: 18px 45px;
             border-radius: 100px;
-            padding: 0 32px;
-            height: 48px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            transition: all 0.2s;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--slate-depth);
+            border: 1.5px solid #E3E8EE;
+            transition: all 0.3s;
         }
 
         .btn-outline:hover {
-            background: var(--color-pale-cyan);
+            background: #f8fbff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
         }
 
-        .features {
-            padding: 5rem 1rem;
-            background: white;
+        /* Sections Reveal */
+        .section {
+            padding: 120px 6%;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
-        .features-grid {
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Grid */
+        .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
         }
 
-        .feature-card {
-            padding: 2rem;
-            border-radius: 16px;
-            background: #FAFAFA;
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
+        .info-card {
             background: white;
-            box-shadow: var(--elevation-1);
+            padding: 50px 40px;
+            border-radius: 35px;
+            border: 1px solid #f1f3f4;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
         }
 
-        .feature-icon {
-            font-size: 48px;
-            color: var(--color-pink);
-            margin-bottom: 1rem;
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--primary-blue);
+            transition: height 0.3s;
+        }
+
+        .info-card:hover::before {
+            height: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.07);
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #e8f0fe;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 140px;
+                text-align: center;
+                gap: 80px;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-left,
+            .hero-subtitle,
+            .hero-cta {
+                text-align: center;
+                margin-left: auto;
+                margin-right: auto;
+                justify-content: center !important;
+            }
+
+            .hero-right {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary-green,
+            .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body>
+    <div class="mesh-bg">
+        <div class="accent-shape shape-1"></div>
+        <div class="accent-shape shape-2"></div>
+    </div>
 
-    <!-- Sendle Style Navbar -->
-    <nav class="sendle-nav">
-        <!-- Logo -->
-        <div style="display: flex; align-items: center;">
-            <a href="index.html"
-                style="font-size: 24px; font-weight: 800; color: #5f6368; text-decoration: none; display: flex; align-items: center; gap: 8px;">
-                <span class="material-icons" style="color: #4285F4;">handshake</span>
-                <span style="color: #4285F4;">Seva</span><span style="color: #34A853;">Sathi</span>
-            </a>
-        </div>
-
-        <!-- Main Nav Links (Centered/Left) -->
-        <div class="sendle-nav-links"
-            style="display: flex; align-items: center; margin-left: 40px; margin-right: auto;">
-            <a href="index.html" style="margin-left: 0; margin-right: 20px;">Home</a>
-            <a href="dashboard.html" style="margin-left: 0; margin-right: 20px;">Find Ur Scheme</a>
-            <a href="#chatbot" style="margin-left: 0; margin-right: 20px;">Talk with Us</a>
-        </div>
-
-        <!-- Right Side: Language, Help, Auth -->
-        <div style="display: flex; align-items: center; gap: 20px;">
-            <!-- Language Selector -->
-            <div class="language-selector">
-                <button class="lang-btn"
-                    style="border: 1px solid #dadce0; padding: 6px 12px; border-radius: 4px; background: white; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-                    <span class="current-flag">🇬🇧</span>
-                    <span class="current-lang"
-                        style="font-family: 'Google Sans', sans-serif; font-weight: 500; color: #3c4043;">English</span>
-                    <span class="material-icons" style="font-size: 18px; color: #5f6368;">expand_more</span>
-                </button>
-                <div class="lang-dropdown"
-                    style="top: 100%; right: 0; min-width: 250px; max-height: 400px; overflow-y: auto;">
-                    <div class="lang-option selected" data-lang="English" data-code="en"><span
-                            class="lang-flag">🇬🇧</span> <span>English</span></div>
-                    <div class="lang-option" data-lang="Hindi" data-code="hi"><span class="lang-flag">🇮🇳</span>
-                        <span>हिंदी (Hindi)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Bengali" data-code="bn"><span class="lang-flag">🇮🇳</span>
-                        <span>বাংলা (Bengali)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Telugu" data-code="te"><span class="lang-flag">🇮🇳</span>
-                        <span>తెలుగు (Telugu)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Marathi" data-code="mr"><span class="lang-flag">🇮🇳</span>
-                        <span>मराठी (Marathi)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Tamil" data-code="ta"><span class="lang-flag">🇮🇳</span>
-                        <span>தமிழ் (Tamil)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Gujarati" data-code="gu"><span class="lang-flag">🇮🇳</span>
-                        <span>ગુજરાતી (Gujarati)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Kannada" data-code="kn"><span class="lang-flag">🇮🇳</span>
-                        <span>ಕನ್ನಡ (Kannada)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Malayalam" data-code="ml"><span class="lang-flag">🇮🇳</span>
-                        <span>മലയാളം (Malayalam)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Punjabi" data-code="pa"><span class="lang-flag">🇮🇳</span>
-                        <span>ਪੰਜਾਬੀ (Punjabi)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Odia" data-code="or"><span class="lang-flag">🇮🇳</span>
-                        <span>ଓଡ଼ିଆ (Odia)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Assamese" data-code="as"><span class="lang-flag">🇮🇳</span>
-                        <span>অসমীয়া (Assamese)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Urdu" data-code="ur"><span class="lang-flag">🇮🇳</span>
-                        <span>اردু (Urdu)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Konkani" data-code="kok"><span class="lang-flag">🇮🇳</span>
-                        <span>कोंकणी (Konkani)</span>
-                    </div>
-                    <div class="lang-option" data-lang="Manipuri" data-code="mni"><span class="lang-flag">🇮🇳</span>
-                        <span>মৈতৈলোন্ (Manipuri)</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Help & Auth -->
-            <a href="#" class="btn-text" style="color: #5f6368; font-weight: 500; text-decoration: none;">Help
-                Centre</a>
-            <a href="login.html" class="btn-text" style="color: #5f6368; font-weight: 500; text-decoration: none;">Log
-                in</a>
-            <a href="login.html" class="btn-primary" style="color: white; text-decoration: none;">Get my free
-                account</a>
+    <nav class="main-nav glass-effect" id="navbar">
+        <a href="index.html" class="nav-logo">
+            <span class="material-icons" style="font-size: 36px; margin-right: 5px;">handshake</span>
+            Seva Sathi
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">Explore Schemes</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="login.html" class="login-btn" id="loginBtn">Login</a>
         </div>
     </nav>
-    <script src="js/language-selector.js"></script>
 
-    <main>
-        <section class="landing-hero">
-            <div class="landing-content">
-                <h1>Discover Your Ideal Government Schemes with AI</h1>
-                <p>Get <span class="text-success">personalized benefits</span> based on your profile.</p>
-                <div class="cta-group" style="justify-content: center; display: flex; gap: 16px;">
-                    <a href="login.html" class="btn-primary">Check Your Eligibility</a>
-                    <a href="#features" class="btn-primary"
-                        style="background: white; color: var(--md-sys-color-primary); border: 1px solid var(--md-sys-color-outline);">Explore
-                        Schemes</a>
+    <!-- Advanced Hero Section -->
+    <header class="hero">
+        <div class="hero-left">
+            <span
+                style="color: var(--primary-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; display: block; margin-bottom: 20px;">Towards
+                Digital Empowerment</span>
+            <h1 class="hero-title">
+                Find <span class="shimmer-text">Government Schemes</span><br>
+                <span style="color: var(--slate-depth);">Crafted for You.</span>
+            </h1>
+            <p class="hero-subtitle">
+                The most sophisticated digital gateway for discovering and applying for welfare benefits. Let our AI
+                guide you to the schemes you truly deserve.
+            </p>
+            <div class="hero-cta">
+                <a href="dashboard.html" class="btn-outline">Check Eligibility</a>
+                <a href="home.html" class="btn-primary-green">Explore All</a>
+            </div>
+            <div style="display: flex; gap: 35px; align-items: center; padding-top: 20px;">
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 1.8rem; font-weight: 900; color: var(--slate-depth);">10,000+</span>
+                    <span
+                        style="color: #64748b; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Portal
+                        Schemes</span>
+                </div>
+                <div style="width: 1px; height: 40px; background: #e2e8f0;"></div>
+                <div style="display: flex; flex-direction: column;">
+                    <span style="font-size: 1.8rem; font-weight: 900; color: var(--slate-depth);">100%</span>
+                    <span
+                        style="color: #64748b; font-size: 0.85rem; font-weight: 600; text-transform: uppercase;">Secure
+                        Data</span>
                 </div>
             </div>
-            <div class="hero-image">
-                <img src="assets/landing_hero_vector.png" alt="Student finding government schemes with AI"
-                    style="max-width: 90%; mask-image: linear-gradient(to bottom, black 80%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);">
-            </div>
-        </section>
+        </div>
+        <div class="hero-right">
+            <div class="hero-image-container">
+                <img src="assets/hero-graphic.png" alt="Seva Sathi Official Vision">
 
-        <section id="features" class="features">
-            <div class="features-grid">
-                <div class="feature-card animate-on-scroll">
-                    <span class="material-icons feature-icon">psychology</span>
-                    <h3>Smart AI Matching</h3>
-                    <p>Our intelligent system filters thousands of schemes to find the ones you are eligible for based
-                        on your profile.</p>
+                <div class="floating-badge badge-1">
+                    <div style="width: 10px; height: 10px; background: #34A853; border-radius: 50%;"></div>
+                    <span>Farmers Welfare</span>
                 </div>
-                <div class="feature-card animate-on-scroll">
-                    <span class="material-icons feature-icon">map</span>
-                    <h3>Pan-India Coverage</h3>
-                    <p>Whether you are in Tamil Nadu, Maharashtra, or Assam, we cover schemes from every state and UT.
-                    </p>
+                <div class="floating-badge badge-2">
+                    <div style="width: 10px; height: 10px; background: #1A73E8; border-radius: 50%;"></div>
+                    <span>Scholarships</span>
                 </div>
-                <div class="feature-card animate-on-scroll">
-                    <span class="material-icons feature-icon">translate</span>
-                    <h3>Multilingual Support</h3>
-                    <p>Access information in English, Hindi, Tamil, and other regional languages for better
-                        understanding.</p>
+                <div class="floating-badge badge-3">
+                    <div style="width: 10px; height: 10px; background: #ea4335; border-radius: 50%;"></div>
+                    <span>Medical Aid</span>
                 </div>
             </div>
-        </section>
-    </main>
+        </div>
+    </header>
 
-    <!-- Talk with Us (Chatbot) Section -->
-    <section id="chatbot" class="chat-section" style="padding: 4rem 2rem; background: #eef5fe; text-align: center;">
-        <div class="chat-container"
-            style="max-width: 600px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden;">
-            <div class="chat-header"
-                style="background: var(--md-sys-color-primary); color: white; padding: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
-                <span class="material-icons">smart_toy</span>
-                <h3 style="margin: 0; font-size: 1.25rem;">Talk with Us</h3>
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 100px auto;">
+            <h2 style="font-size: 3.5rem; font-weight: 900; letter-spacing: -1.5px; margin-bottom: 25px;">Engineered for
+                Impact</h2>
+            <p style="color: #5f6368; font-size: 1.3rem; line-height: 1.7;">Our mission is to ensure that no citizen is
+                left behind. We use state-of-the-art tech to bridge the gap between policy and people.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="info-card">
+                <div class="icon-box"><span class="material-icons" style="font-size: 36px;">psychology</span></div>
+                <h3 style="font-size: 1.7rem; margin-bottom: 18px; font-weight: 800;">AI Scheme Engine</h3>
+                <p style="color: #5f6368; font-size: 1.1rem; line-height: 1.8;">Our intelligence layer understands your
+                    unique profile to deliver high-precision recommendations instantly.</p>
             </div>
-
-            <div class="chat-history"
-                style="height: 300px; padding: 1rem; overflow-y: auto; text-align: left; background: #f8f9fa;">
-                <div class="chat-msg bot"
-                    style="background: white; padding: 10px 15px; border-radius: 12px 12px 12px 0; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem;">
-                    Hello! I'm Seva Sathi AI. Ask me about any government scheme.
-                </div>
+            <div class="info-card">
+                <div class="icon-box" style="background: #e6f4ea; color: var(--primary-green);"><span
+                        class="material-icons" style="font-size: 36px;">verified_user</span></div>
+                <h3 style="font-size: 1.7rem; margin-bottom: 18px; font-weight: 800;">Secure Identity</h3>
+                <p style="color: #5f6368; font-size: 1.1rem; line-height: 1.8;">Verify your documents effortlessly via
+                    DigiLocker, ensuring your data stays private and safe.</p>
             </div>
-
-            <div class="chat-input-area" style="padding: 1rem; display: flex; gap: 10px; border-top: 1px solid #eee;">
-                <button class="btn-icon"
-                    style="background: #f1f3f4; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: #5f6368; display: flex; align-items: center; justify-content: center;"
-                    title="Use Microphone">
-                    <span class="material-icons">mic</span>
-                </button>
-                <input type="text" placeholder="Type your query here..."
-                    style="flex: 1; padding: 10px 15px; border: 1px solid #dadce0; border-radius: 20px; outline: none;">
-                <button class="btn-icon"
-                    style="background: var(--md-sys-color-primary); border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center;">
-                    <span class="material-icons">send</span>
-                </button>
+            <div class="info-card">
+                <div class="icon-box" style="background: #fff8e1; color: #fbbc04;"><span class="material-icons"
+                        style="font-size: 36px;">update</span></div>
+                <h3 style="font-size: 1.7rem; margin-bottom: 18px; font-weight: 800;">Real-time Status</h3>
+                <p style="color: #5f6368; font-size: 1.1rem; line-height: 1.8;">Track your applications across multiple
+                    departments from one single, unified dashboard.</p>
             </div>
         </div>
     </section>
 
-    <!-- Chatbot Logic -->
-    <script>
-        const chatInput = document.querySelector('.chat-input-area input');
-        const sendBtn = document.querySelector('.chat-input-area .btn-icon:last-child');
-        const micBtn = document.querySelector('.chat-input-area .btn-icon:first-child');
-        const chatHistory = document.querySelector('.chat-history');
+    <!-- About Section -->
+    <section id="about" class="section" style="background: #fbfcfe; border-radius: 80px;">
+        <div
+            style="max-width: 1250px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 120px; align-items: center;">
+            <div class="about-image" style="position: relative;">
+                <div
+                    style="background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); width: 100%; height: 600px; border-radius: 50px; overflow: hidden; box-shadow: 0 50px 100px rgba(0,0,0,0.12); position: relative;">
+                    <img src="assets/hero-graphic.png"
+                        style="width: 100%; height: 100%; object-fit: cover; opacity: 0.15; position: absolute;">
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+                        <span class="material-icons"
+                            style="font-size: 220px; color: white; opacity: 0.85;">auto_awesome</span>
+                    </div>
+                </div>
+                <div
+                    style="position: absolute; bottom: 50px; left: -50px; background: white; padding: 40px; border-radius: 30px; box-shadow: 0 40px 80px rgba(0,0,0,0.15); border: 1px solid #f1f3f4;">
+                    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">
+                        <span class="material-icons" style="color: var(--primary-green); font-size: 40px;">bolt</span>
+                        <h4 style="margin: 0; color: var(--slate-depth); font-size: 2.2rem; font-weight: 900;">2s</h4>
+                    </div>
+                    <p
+                        style="margin: 0; font-size: 1rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        Matching Speed</p>
+                </div>
+            </div>
+            <div class="about-text">
+                <span
+                    style="color: var(--primary-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem;">Why
+                    Seva Sathi?</span>
+                <h2
+                    style="font-size: 4rem; font-weight: 900; color: var(--slate-depth); margin: 30px 0; letter-spacing: -2px; line-height: 1.1;">
+                    Designed for <br><span class="shimmer-text">Human Dignity</span></h2>
+                <p style="color: #5f6368; font-size: 1.35rem; line-height: 1.8; margin-bottom: 50px;">
+                    We believe that government benefits should be a right, not a struggle. Seva Sathi removes the
+                    complexity of legal jargon and paperwork.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div
+                            style="width: 48px; height: 48px; background: #e6f4ea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-green);">
+                            <span class="material-icons" style="font-size: 24px;">verified</span>
+                        </div>
+                        <span style="font-weight: 700; color: var(--slate-depth); font-size: 1.15rem;">Universal
+                            Accessibility Focus</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div
+                            style="width: 48px; height: 48px; background: #e8f0fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <span class="material-icons" style="font-size: 24px;">shield</span>
+                        </div>
+                        <span style="font-weight: 700; color: var(--slate-depth); font-size: 1.15rem;">Advanced
+                            Encryption Standards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-        // Mock Mic Interaction
-        micBtn.addEventListener('click', () => {
-            micBtn.style.color = '#EA4335'; // Turn red
-            chatInput.placeholder = "Listening...";
-            setTimeout(() => {
-                micBtn.style.color = '#5f6368'; // Reset
-                chatInput.placeholder = "Type your query here...";
-                alert("Microphone access simulation: Voice command received!");
-            }, 2000);
+    <!-- Professional Footer -->
+    <footer style="padding: 120px 6% 60px 6%; background: white;">
+        <div
+            style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 60px; margin-bottom: 100px;">
+            <div style="max-width: 350px;">
+                <a href="#" class="nav-logo" style="margin-bottom: 30px; display: inline-flex;">
+                    <span class="material-icons" style="font-size: 40px;">handshake</span>
+                    Seva Sathi
+                </a>
+                <p style="color: #64748b; line-height: 1.8; font-size: 1.1rem;">Empowering the citizens of India through
+                    digital innovation and compassionate technology.</p>
+            </div>
+
+            <div style="display: flex; gap: 100px; flex-wrap: wrap;">
+                <div>
+                    <h5 style="font-size: 1.2rem; margin-bottom: 30px; font-weight: 800;">Platform</h5>
+                    <ul
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">Explore
+                                Schemes</a></li>
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">How it
+                                Works</a></li>
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">Language
+                                Hub</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="font-size: 1.2rem; margin-bottom: 30px; font-weight: 800;">Trust & Privacy</h5>
+                    <ul
+                        style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 15px;">
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">Data
+                                Protection</a></li>
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">Terms
+                                Profile</a></li>
+                        <li><a href="#" style="text-decoration: none; color: #64748b; font-weight: 600;">Help Center</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="padding-top: 50px; border-top: 1px solid #f1f3f4; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+            <p style="color: #94a3b8; font-weight: 600;">© 2026 Seva Sathi. Official Citizen Gateway.</p>
+            <div style="display: flex; gap: 30px;">
+                <span class="material-icons" style="color: #cbd5e1; cursor: pointer;">public</span>
+                <span class="material-icons" style="color: #cbd5e1; cursor: pointer;">policy</span>
+                <span class="material-icons" style="color: #cbd5e1; cursor: pointer;">verified</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="chatbot-container"></div>
+
+    <!-- Unified Core Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firestore-utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script>
+        // Navbar Scrolled Transition
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
         });
 
-        // Send Message Logic
-        function sendMessage() {
-            const text = chatInput.value.trim();
-            if (text) {
-                // User Msg
-                const userDiv = document.createElement('div');
-                userDiv.style.cssText = "background: #ebedff; padding: 10px 15px; border-radius: 12px 12px 0 12px; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem; float: right; clear: both; color: #1f1f1f;";
-                userDiv.textContent = text;
-                chatHistory.appendChild(userDiv);
+        // Intersection Observer for Reveal-on-Scroll
+        const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, observerOptions);
 
-                chatInput.value = '';
-                chatHistory.scrollTop = chatHistory.scrollHeight;
+        document.querySelectorAll('.section').forEach(s => revealObserver.observe(s));
 
-                // Fake Bot Response
-                setTimeout(() => {
-                    const botDiv = document.createElement('div');
-                    botDiv.className = 'chat-msg bot';
-                    botDiv.style.cssText = "background: white; padding: 10px 15px; border-radius: 12px 12px 12px 0; display: inline-block; box-shadow: 0 1px 2px rgba(0,0,0,0.1); margin-bottom: 1rem; clear: both; float: left;";
-                    botDiv.innerHTML = "I am a prototype AI. detailed scheme matching is available on the <b>Find Ur Scheme</b> page!";
-                    chatHistory.appendChild(botDiv);
-                    chatHistory.scrollTop = chatHistory.scrollHeight;
-                }, 1000);
-            }
-        }
-
-        sendBtn.addEventListener('click', sendMessage);
-        chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
         });
     </script>
+</body>
 
 </html>

@@ -4,90 +4,470 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Seva Sathi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <title>Secure Sign In - Seva Sathi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 2rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8fbff 0%, #ffffff 100%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 10;
+            animation: cardSlideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gov-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e8f0fe;
+            color: #1A73E8;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 2.2rem;
+            color: #1A1C20;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -1px;
+        }
+
+        .login-header p {
+            color: #5f6368;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+
+        .auth-providers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-provider {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #E3E8EE;
+            border-radius: 50px;
+            background: white;
+            color: #3C4043;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-provider:hover {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            transform: translateY(-1px);
+        }
+
+        .btn-digilocker {
+            background: #1A73E8;
+            color: white;
+            border: none;
+        }
+
+        .btn-digilocker:hover {
+            background: #1557b0;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #94A3B8;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            letter-spacing: 1px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 1.5rem;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .input-pill {
+            width: 100%;
+            padding: 14px 24px;
+            border-radius: 50px;
+            border: 1.5px solid #E3E8EE;
+            background: #F8FAFC;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .input-pill:focus {
+            border-color: #1A73E8;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: #34A853;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(52, 168, 83, 0.2);
+        }
+
+        .btn-submit:hover {
+            background: #2d9249;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(52, 168, 83, 0.3);
+        }
+
+        .login-footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748B;
+        }
+
+        .login-footer a {
+            color: #1A73E8;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 1.5rem;
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #64748B;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+        }
+    </style>
 </head>
 
-<body class="login-body-bg">
+<body>
+    <div class="mesh-bg" style="opacity: 0.3;">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
 
-    <!-- Floating Login Card -->
     <div class="login-card">
-        <!-- Header Icon -->
-        <div class="login-header-icon" style="background: white; width: auto; height: auto;">
-            <span class="material-icons" style="font-size: 48px; color: #4285F4;">handshake</span>
+        <div class="gov-badge">
+            <span class="material-icons" style="font-size: 16px;">verified_user</span>
+            Secure Government Access
         </div>
 
-        <h2
-            style="color: #42bfdd; /* Cyan from screenshot or Google Blue? usage of #1A73E8 for consistency */ color: #1A73E8; margin-bottom: 0.5rem;">
-            Welcome Back</h2>
-        <p class="subtext">Login to Seva Sathi</p>
+        <div class="login-header">
+            <h1 id="authTitle">Welcome back</h1>
+            <p id="authSubtitle">Your one-stop gateway to personalized government schemes and digital benefits.</p>
+        </div>
 
-        <!-- DigiLocker Button (Primary) -->
-        <button id="btn-digilocker" class="btn-primary"
-            style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1.5rem; background-color: #1A73E8;">
-            <span class="material-icons">cloud_done</span>
-            Sign In with DigiLocker
-        </button>
-
-        <!-- Divider -->
-        <div class="divider-text" style="font-size: 0.8rem; margin-bottom: 1.5rem;">OR</div>
-
-        <!-- Form -->
-        <form class="login-form" style="text-align: left;">
-            <div style="margin-bottom: 1rem;">
-                <label
-                    style="font-size: 0.75rem; font-weight: 700; color: #9aa0a6; letter-spacing: 0.5px; text-transform: uppercase;">Phone
-                    Number / Email</label>
-                <input type="text" id="email" placeholder="Enter your email or phone" required
-                    style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #dadce0; border-radius: 4px; font-size: 1rem;">
-            </div>
-
-            <div style="margin-bottom: 1.5rem;">
-                <label
-                    style="font-size: 0.75rem; font-weight: 700; color: #9aa0a6; letter-spacing: 0.5px; text-transform: uppercase;">Password</label>
-                <input type="password" id="password" placeholder="••••••••" required
-                    style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #dadce0; border-radius: 4px; font-size: 1rem;">
-            </div>
-
-            <button type="submit" class="btn-primary"
-                style="width: 100%; border-radius: 50px; background-color: #42bfdd; /* Using the Cyan from screenshot per request 'make it same' or stick to blue? Let's use Gradient or Blue to be safe with Google theme */ background: #2bd6e1; color: #000; font-weight: 700;">
-                Login <span class="material-icons" style="vertical-align: middle; font-size: 18px;">arrow_forward</span>
+        <div class="auth-providers">
+            <button class="btn-provider btn-digilocker" id="btn-digilocker">
+                <span class="material-icons">cloud_done</span>
+                Login via DigiLocker (Demo)
             </button>
+            <button class="btn-provider" id="btn-google">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18"
+                    alt="Google">
+                Sign in with Google
+            </button>
+        </div>
+
+        <div class="divider" id="authDivider">OR SECURE LOGIN</div>
+
+        <form class="login-form">
+            <div class="form-group" id="nameGroup" style="display: none;">
+                <input type="text" id="name" class="input-pill" placeholder="Full Name">
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" class="input-pill" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" class="input-pill" placeholder="Password" required>
+                <div id="passwordHint" style="display: none; font-size: 0.75rem; color: #64748B; margin: 8px 12px 0;">
+                    Must be 8+ chars with a number, symbol, and mixed case.
+                </div>
+            </div>
+            <div class="form-group" id="confirmPasswordGroup" style="display: none;">
+                <input type="password" id="confirmPassword" class="input-pill" placeholder="Confirm Password">
+            </div>
+            <button type="submit" class="btn-submit" id="authSubmit">Sign In</button>
         </form>
 
-        <div style="margin-top: 1.5rem; font-size: 0.9rem; color: #5f6368;">
-            Don't have an account? <a href="#"
-                style="color: #2bd6e1; text-decoration: none; font-weight: 600;">Register</a>
-        </div>
-
-        <div style="margin-top: 1rem;">
-            <a href="index.html" style="font-size: 0.85rem; color: #9aa0a6; text-decoration: none;">&larr; Back to
-                Home</a>
+        <div class="login-footer">
+            <p id="authFooterText">New to Seva Sathi? <a href="#" onclick="toggleAuthMode(event)" id="authToggle">Create
+                    Account</a></p>
+            <a href="index.html" class="back-link">
+                <span class="material-icons" style="font-size: 18px;">west</span>
+                Back to Home
+            </a>
         </div>
     </div>
 
-    <!-- Scripts -->
-    <script src="js/auth.js"></script>
+    <!-- DigiLocker Demo Modal -->
+    <div id="digilockerModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="material-icons" style="color: #1A73E8; font-size: 32px;">cloud_done</span>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.25rem;">DigiLocker <span
+                                style="color: #64748B; font-weight: 500;">(Sandbox Demo)</span></h3>
+                        <p style="margin: 0; font-size: 0.8rem; color: #94A3B8;">Secure Document Gateway Simulation</p>
+                    </div>
+                </div>
+                <span class="material-icons" style="cursor: pointer; color: #94A3B8;"
+                    onclick="closeModal()">close</span>
+            </div>
+            <div class="modal-body">
+                <blockquote
+                    style="border-left: 4px solid #1A73E8; background: #f0f7ff; padding: 12px 16px; margin: 0 0 20px 0; border-radius: 4px;">
+                    <p style="margin: 0; font-size: 0.9rem; color: #1e293b; line-height: 1.5;">
+                        "DigiLocker integration is currently implemented as a <strong>mock authentication
+                            flow</strong> for demonstration. In production, this uses official government APIs."
+                    </p>
+                </blockquote>
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Citizen
+                        Name</label>
+                    <input type="text" id="dl-name" class="input-pill" placeholder="Enter name for demo profile"
+                        value="Muthu Needu Gayathri">
+                </div>
+                <div class="form-group">
+                    <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Aadhaar
+                        Linked
+                        Mobile</label>
+                    <input type="text" id="dl-phone" class="input-pill" placeholder="SIMULATED: 99XXXXXX00">
+                </div>
+                <button class="btn-submit" id="dl-confirm-btn" style="background: #1A73E8; margin-top: 10px;">Authorize
+                    &
+                    Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 32px;
+            width: 90%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            animation: modalSlide 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(20px) scale(0.95);
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+        }
+
+        .modal-body {
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js?v=2"></script>
+    <script src="js/firestore-utils.js?v=2"></script>
+    <script src="js/auth.js?v=2"></script>
     <script>
-        // Wire up DigiLocker Button
-        document.getElementById('btn-digilocker').addEventListener('click', () => {
-            if (Auth.loginWithDigiLocker()) {
-                window.location.href = 'index.html'; // Redirect to Home/Dashboard
+        let isSignupMode = false;
+
+        function toggleAuthMode(e) {
+            if (e) e.preventDefault();
+            isSignupMode = !isSignupMode;
+
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
+            const divider = document.getElementById('authDivider');
+            const submitBtn = document.getElementById('authSubmit');
+            const toggleLink = document.getElementById('authToggle');
+            const footerText = document.getElementById('authFooterText');
+            const nameGroup = document.getElementById('nameGroup');
+            const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+            const passwordHint = document.getElementById('passwordHint');
+
+            if (isSignupMode) {
+                title.innerText = 'Join Seva Sathi';
+                subtitle.innerText = 'Start your journey to explore and apply for government schemes.';
+                divider.innerText = 'SECURE SIGN UP';
+                submitBtn.innerText = 'Create Account';
+                toggleLink.innerText = 'Sign In';
+                footerText.innerHTML = `Already have an account? <a href="#" onclick="toggleAuthMode(event)" id="authToggle">Sign In</a>`;
+                nameGroup.style.display = 'block';
+                confirmPasswordGroup.style.display = 'block';
+                passwordHint.style.display = 'block';
+            } else {
+                title.innerText = 'Welcome back';
+                subtitle.innerText = 'Your one-stop gateway to personalized government schemes and digital benefits.';
+                divider.innerText = 'OR SECURE LOGIN';
+                submitBtn.innerText = 'Sign In';
+                toggleLink.innerText = 'Create Account';
+                footerText.innerHTML = `New to Seva Sathi? <a href="#" onclick="toggleAuthMode(event)" id="authToggle">Create Account</a>`;
+                nameGroup.style.display = 'none';
+                confirmPasswordGroup.style.display = 'none';
+                passwordHint.style.display = 'none';
+            }
+        }
+
+        document.getElementById('dl-confirm-btn').addEventListener('click', async () => {
+            const name = document.getElementById('dl-name').value || "Aadhaar User";
+            const result = await Auth.loginWithDigiLocker(name);
+            if (result.success) {
+                window.location.href = 'dashboard.html';
+            } else {
+                alert(result.error || 'DigiLocker login failed. Please try again.');
             }
         });
 
-        // Wire up Standard Login
-        document.querySelector('.login-form').addEventListener('submit', (e) => {
+        document.querySelector('.login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('email').value;
             const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword')?.value || '';
+            const name = document.getElementById('name')?.value || '';
 
-            if (Auth.login(email, password)) {
-                window.location.href = 'index.html'; // Redirect to Home/Dashboard
+            let result;
+            if (isSignupMode) {
+                result = await Auth.signup(email, password, confirmPassword, name);
+                if (result.success) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert(result.error || 'Signup failed. Please try again.');
+                }
             } else {
-                alert('Invalid credentials');
+                result = await Auth.login(email, password);
+                if (result.success) {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const redirect = urlParams.get('redirect') || 'home.html';
+                    window.location.href = redirect;
+                } else {
+                    alert(result.error || 'Login failed. Please try again.');
+                }
             }
         });
     </script>

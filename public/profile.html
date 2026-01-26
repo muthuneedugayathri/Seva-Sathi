@@ -5,231 +5,757 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Profile - Seva Sathi</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/auth.js"></script>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js?v=2"></script>
+    <script src="js/firestore-utils.js?v=2"></script>
+    <script src="js/auth.js?v=2"></script>
+    <script src="js/chatbot.js?v=2"></script>
     <script>
         Auth.checkSession();
     </script>
     <style>
-        .dashboard-layout {
+        body {
+            background: #F8F9FA;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .profile-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-grid {
             display: grid;
-            grid-template-columns: 280px 1fr;
+            grid-template-columns: 320px 1fr;
             gap: 2rem;
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
+            margin-top: 2rem;
         }
 
-        @media (max-width: 768px) {
-            .dashboard-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .sidebar {
-            background: white;
-            border-radius: 12px;
-            box-shadow: var(--elevation-1);
-            padding: 1.5rem;
+        /* Left Sidebar - Glass User Card */
+        .user-sidebar {
+            position: sticky;
+            top: 100px;
             height: fit-content;
         }
 
-        .sidebar-menu {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        .user-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 28px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .sidebar-menu li {
+        .user-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(26, 115, 232, 0.12);
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1A73E8 0%, #4285F4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 24px rgba(26, 115, 232, 0.25);
+            position: relative;
+        }
+
+        .user-avatar .material-icons {
+            font-size: 48px;
+            color: white;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #34A853;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid white;
+        }
+
+        .verified-badge .material-icons {
+            font-size: 14px;
+            color: white;
+        }
+
+        .user-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1A1C20;
             margin-bottom: 0.5rem;
         }
 
-        .sidebar-menu a {
+        .user-email {
+            font-size: 0.9rem;
+            color: #5F6368;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #E6F4EA;
+            color: #137333;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 12px;
+            padding: 12px 16px;
             text-decoration: none;
-            color: #444746;
-            border-radius: 8px;
+            color: #5F6368;
+            border-radius: 12px;
             transition: all 0.2s;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 0.95rem;
         }
 
-        .sidebar-menu a:hover,
-        .sidebar-menu a.active {
-            background-color: var(--color-pale-cyan);
-            color: var(--md-sys-color-primary);
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(26, 115, 232, 0.08);
+            color: #1A73E8;
         }
 
+        .nav-menu .material-icons {
+            font-size: 20px;
+        }
+
+        /* Main Content Area */
         .main-content {
             display: flex;
             flex-direction: column;
             gap: 2rem;
         }
 
-        .card-grid {
+        /* Stats Grid */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .stat-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            box-shadow: var(--elevation-1);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1A73E8, #4285F4);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(26, 115, 232, 0.12);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-header {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            justify-content: space-between;
+            margin-bottom: 1rem;
         }
 
         .stat-icon {
             width: 48px;
             height: 48px;
-            border-radius: 50%;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .stat-icon .material-icons {
+            color: #1A73E8;
             font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1A1C20;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #5F6368;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Details Card */
+        .details-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1A1C20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .edit-btn {
+            background: #1A73E8;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .edit-btn:hover {
+            background: #1557B0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 115, 232, 0.3);
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-label {
+            font-size: 0.85rem;
+            color: #5F6368;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            color: #1A1C20;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
+    <!-- Mesh Background -->
+    <div class="mesh-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="bg-accent"></div>
 
-    <!-- Sendle Style Navbar (Authenticated) -->
-    <nav class="sendle-nav">
-        <div style="display: flex; align-items: center;">
-            <a href="index.html"
-                style="font-size: 24px; font-weight: 800; color: #fa4b20; text-decoration: none; display: flex; align-items: center; gap: 8px;">
-                <span class="material-icons">handshake</span> Seva Sathi
-            </a>
-        </div>
-        <div class="sendle-nav-links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Find Ur Scheme</a>
-            <a href="profile.html" style="color: var(--md-sys-color-primary);">My Profile</a>
-            <a href="#" onclick="Auth.logout()" class="btn-text" style="color: #666; margin-left: 20px;">
-                Logout <span class="material-icons" style="font-size:16px; vertical-align:middle;">logout</span>
-            </a>
+    <!-- Navbar -->
+    <nav class="main-nav glass-nav"
+        style="background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <a href="index.html" class="nav-logo">
+            <span class="material-icons" style="font-size: 32px;">handshake</span>
+            <span style="font-weight: 900; font-size: 1.5rem;">Seva Sathi</span>
+        </a>
+        <div class="nav-links">
+            <a href="home.html" class="nav-link">Explore Schemes</a>
+            <a href="dashboard.html" class="nav-link">Find Ur Scheme</a>
+            <a href="profile.html" class="nav-link" style="color: #1A73E8; opacity: 1;">My Profile</a>
+            <button onclick="Auth.logout()" class="login-btn" style="background: #EA4335;">
+                <span class="material-icons" style="font-size: 18px;">logout</span>
+                Logout
+            </button>
         </div>
     </nav>
 
-    <div class="dashboard-layout">
-        <!-- Sidebar -->
-        <aside class="sidebar animate-on-scroll">
-            <div class="profile-summary" style="text-align: center; margin-bottom: 2rem;">
-                <div
-                    style="width: 80px; height: 80px; background: var(--color-pale-cyan); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--md-sys-color-primary);">
-                    <span class="material-icons" style="font-size: 40px;">person</span>
-                </div>
-                <h3 id="user-name" style="margin: 0; font-size: 18px;">Guest User</h3>
-                <p id="user-email" style="margin: 4px 0 0; font-size: 14px; color: #666;">user@example.com</p>
-                <div class="tag" style="margin-top: 8px; display: inline-block;">Verified Citizen</div>
-            </div>
+    <div class="profile-container">
+        <div class="profile-grid">
+            <!-- Left Sidebar -->
+            <aside class="user-sidebar">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <span class="material-icons">person</span>
+                        <div class="verified-badge">
+                            <span class="material-icons">check</span>
+                        </div>
+                    </div>
+                    <h2 class="user-name" id="userName">...</h2>
+                    <p class="user-email" id="userEmail">...</p>
+                    <div class="user-status">
+                        <span class="material-icons" style="font-size: 14px;">verified_user</span>
+                        Verified Citizen
+                    </div>
 
-            <ul class="sidebar-menu">
-                <li><a href="#" class="active"><span class="material-icons">dashboard</span> Dashboard</a></li>
-                <li><a href="#"><span class="material-icons">assignment</span> My Applications</a></li>
-                <li><a href="#"><span class="material-icons">favorite</span> Saved Schemes</a></li>
-                <li><a href="#"><span class="material-icons">settings</span> Settings</a></li>
-            </ul>
-        </aside>
+                    <ul class="nav-menu">
+                        <li><a href="#" class="active"><span class="material-icons">dashboard</span> Dashboard</a></li>
+                        <li><a href="bookmarks.html"><span class="material-icons">bookmark</span> Saved Schemes</a></li>
+                        <li><a href="#"><span class="material-icons">description</span> My Applications</a></li>
+                        <li><a href="#" onclick="openSettings()"><span class="material-icons">settings</span>
+                                Settings</a></li>
+                    </ul>
+                </div>
+            </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Stats Row -->
-            <div class="card-grid animate-on-scroll">
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: #e8f0fe; color: #1967d2;">
-                        <span class="material-icons">assignment_turned_in</span>
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <span class="material-icons">check_circle</span>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="appliedCount">2</div>
+                        <div class="stat-label">Applied Schemes</div>
                     </div>
-                    <div>
-                        <h2 style="margin: 0;">2</h2>
-                        <span style="color: #666; font-size: 14px;">Applied Schemes</span>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: #e6f4ea; color: #188038;">
-                        <span class="material-icons">check_circle</span>
-                    </div>
-                    <div>
-                        <h2 style="margin: 0;">5</h2>
-                        <span style="color: #666; font-size: 14px;">Eligible Schemes</span>
-                    </div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: #fce8e6; color: #c5221f;">
-                        <span class="material-icons">pending</span>
-                    </div>
-                    <div>
-                        <h2 style="margin: 0;">1</h2>
-                        <span style="color: #666; font-size: 14px;">Action Required</span>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Profile Details Form -->
-            <div class="scheme-form animate-on-scroll">
-                <div
-                    style="grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                    <h3 style="margin: 0; color: var(--md-sys-color-primary);">Personal Details</h3>
-                    <button class="btn-text"><span class="material-icons"
-                            style="font-size: 18px; vertical-align: middle;">edit</span> Edit</button>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: rgba(52, 168, 83, 0.1);">
+                                <span class="material-icons" style="color: #34A853;">explore</span>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="eligibleCount">5</div>
+                        <div class="stat-label">Eligible Schemes</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: rgba(234, 67, 53, 0.1);">
+                                <span class="material-icons" style="color: #EA4335;">priority_high</span>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="actionCount">1</div>
+                        <div class="stat-label">Action Required</div>
+                    </div>
                 </div>
 
-                <div class="detail-row" style="grid-column: 1/-1;">
-                    <strong>Full Name:</strong> <span>Hema S</span>
-                </div>
-                <div class="detail-row">
-                    <strong>Age:</strong> <span>25</span>
-                </div>
-                <div class="detail-row">
-                    <strong>Gender:</strong> <span>Female</span>
-                </div>
-                <div class="detail-row">
-                    <strong>State:</strong> <span>Tamil Nadu</span>
-                </div>
-                <div class="detail-row">
-                    <strong>Category:</strong> <span>OBC</span>
-                </div>
-                <div class="detail-row" style="grid-column: 1/-1;">
-                    <strong>Aadhar Status:</strong> <span style="color: green; font-weight: 500;"> <span
-                            class="material-icons" style="font-size: 14px; vertical-align: middle;">verified</span>
-                        Linked</span>
-                </div>
-            </div>
+                <!-- Personal Details -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="material-icons" style="color: #1A73E8;">person</span>
+                            Personal Details
+                        </h3>
+                        <button class="edit-btn">
+                            <span class="material-icons" style="font-size: 18px;">edit</span>
+                            Edit
+                        </button>
+                    </div>
 
-            <!-- Recent Activity -->
-            <div class="scheme-form animate-on-scroll" style="display: block;">
-                <h3 style="margin-top: 0; color: var(--md-sys-color-primary); margin-bottom: 1rem;">Recent Activity</h3>
-                <div class="saved-item">
-                    <span class="material-icons" style="color: #1967d2;">history</span>
-                    <div>
-                        <strong>Searched for "Scholarships"</strong>
-                        <p style="font-size: 12px; margin: 0; color: #666;">2 hours ago</p>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Full Name</span>
+                            <span class="detail-value" id="fullName">Hema S</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Age</span>
+                            <span class="detail-value" id="age">25</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Gender</span>
+                            <span class="detail-value" id="gender">Female</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">State</span>
+                            <span class="detail-value" id="state">Tamil Nadu</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Category</span>
+                            <span class="detail-value" id="category">OBC</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Aadhar Status</span>
+                            <span class="detail-value"
+                                style="color: #34A853; display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons" style="font-size: 20px;">check_circle</span>
+                                Linked
+                            </span>
+                        </div>
                     </div>
                 </div>
-                <div class="saved-item">
-                    <span class="material-icons" style="color: green;">check</span>
-                    <div>
-                        <strong>Eligibility Checked for PM Kisan</strong>
-                        <p style="font-size: 12px; margin: 0; color: #666;">Yesterday</p>
+
+                <!-- Recent Activity -->
+                <div class="details-card" style="animation-delay: 0.6s;">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="material-icons" style="color: #1A73E8;">history</span>
+                            Recent Activity
+                        </h3>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div
+                            style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #F8F9FA; border-radius: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 50%; background: rgba(26, 115, 232, 0.1); display: flex; align-items: center; justify-content: center;">
+                                <span class="material-icons" style="color: #1A73E8; font-size: 20px;">search</span>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: #1A1C20;">Searched for "Scholarships"</div>
+                                <div style="font-size: 0.85rem; color: #5F6368;">2 hours ago</div>
+                            </div>
+                            <span class="material-icons" style="color: #34A853;">check</span>
+                        </div>
+
+                        <div
+                            style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: #F8F9FA; border-radius: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; border-radius: 50%; background: rgba(52, 168, 83, 0.1); display: flex; align-items: center; justify-content: center;">
+                                <span class="material-icons" style="color: #34A853; font-size: 20px;">verified</span>
+                            </div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 600; color: #1A1C20;">Eligibility Checked for PM Kisan</div>
+                                <div style="font-size: 0.85rem; color: #5F6368;">Yesterday</div>
+                            </div>
+                            <span class="material-icons" style="color: #34A853;">check</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </main>
+        </div>
     </div>
 
-    <script src="js/animations.js"></script>
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <div
+                        style="width: 40px; height: 40px; background: #e8f0fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1A73E8;">
+                        <span class="material-icons">settings</span>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0; font-size: 1.25rem;">Settings</h3>
+                        <p style="margin: 0; font-size: 0.8rem; color: #64748B;">Manage your account & preferences</p>
+                    </div>
+                </div>
+                <span class="material-icons" style="cursor: pointer; color: #94A3B8;"
+                    onclick="closeSettings()">close</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                <!-- Profile Section -->
+                <div>
+                    <h4
+                        style="font-size: 0.9rem; color: #64748B; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                        Account Security</h4>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label style="display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Update
+                            Email Address</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="email" id="newEmail" class="input-pill" style="flex: 1;"
+                                placeholder="Enter new email">
+                            <button onclick="updateEmail()" class="edit-btn" style="padding: 10px 20px;">Update</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div>
+                    <h4
+                        style="font-size: 0.9rem; color: #64748B; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                        Preferences</h4>
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="color: #5F6368;">dark_mode</span>
+                                <span style="font-weight: 600;">Theme Mode</span>
+                            </div>
+                            <div style="color: #64748B; font-size: 0.9rem; font-weight: 600;">Light (Default)</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <span class="material-icons" style="color: #5F6368;">notifications</span>
+                                <span style="font-weight: 600;">Push Notifications</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px solid #f1f3f4;">
+
+                <button onclick="Auth.logout()" class="edit-btn"
+                    style="background: rgba(234, 67, 53, 0.1); color: #EA4335; width: 100%; justify-content: center; box-shadow: none;">
+                    <span class="material-icons" style="font-size: 18px;">logout</span>
+                    Logout from Seva Sathi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 32px;
+            width: 90%;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.15);
+        }
+
+        .input-pill {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1.5px solid #E3E8EE;
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* Toggle Switch Styling */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+        }
+
+        input:checked+.slider {
+            background-color: #1A73E8;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+
     <script>
+        // Load user data from Auth and Profile
         const user = Auth.getUser();
-        if (user && user.email) {
-            document.getElementById('user-email').textContent = user.email;
-            document.getElementById('user-name').textContent = user.email.split('@')[0];
+        const profile = JSON.parse(localStorage.getItem('userProfile')) || {};
+
+        // Sidebar display preferences: Profile Data > Auth Data > Fallbacks
+        const displayName = profile.name || user?.name || 'Guest User';
+        const displayEmail = user?.email || profile.email || 'user@example.com';
+
+        document.getElementById('userName').textContent = displayName;
+        document.getElementById('userEmail').textContent = displayEmail;
+
+        // Detailed Personal Details Area
+        if (profile.name || user?.name) document.getElementById('fullName').textContent = profile.name || user?.name;
+        if (profile.age) document.getElementById('age').textContent = profile.age;
+        if (profile.gender) document.getElementById('gender').textContent = profile.gender;
+        if (profile.state) document.getElementById('state').textContent = profile.state;
+        if (profile.category) document.getElementById('category').textContent = profile.category;
+
+        // Update stats
+        const appliedCount = parseInt(localStorage.getItem('appliedCount')) || 2;
+        document.getElementById('appliedCount').textContent = appliedCount;
+
+        // Settings Logic
+        function openSettings() {
+            document.getElementById('settingsModal').style.display = 'flex';
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+
+        async function updateEmail() {
+            const newEmail = document.getElementById('newEmail').value;
+            if (!newEmail || !newEmail.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            if (confirm(`Do you want to update your email to ${newEmail}?`)) {
+                // In a real Firebase app: await auth.currentUser.updateEmail(newEmail);
+                alert('Email update requested. In production, this would trigger a verification flow.');
+                const userData = JSON.parse(localStorage.getItem('seva_sathi_user') || '{}');
+                userData.email = newEmail;
+                localStorage.setItem('seva_sathi_user', JSON.stringify(userData));
+                document.getElementById('userEmail').textContent = newEmail;
+                closeSettings();
+            }
         }
     </script>
 </body>
